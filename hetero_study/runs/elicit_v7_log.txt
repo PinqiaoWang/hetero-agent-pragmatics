@@ -1,0 +1,2 @@
+4 models x 30 shells x ['forced_decline_access'] x 3 = 360 calls; 360 to run -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\elicit_v7__speaker.jsonl
+done; re-run to retry errors

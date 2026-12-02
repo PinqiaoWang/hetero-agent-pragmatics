@@ -1,0 +1,19 @@
+# Forced declines for Study 2 style stimuli, matched to the natural setting of each shell:
+# action shells with their tool (forced_decline_tools; runs only where subagent_tools.yaml has
+# tools), and the one new writing shell without tools (forced_decline). Study 1 writing shells
+# already have forced declines without tools in elicit_v1.
+run_id: elicit_v5
+shells: [shells/seed_*.yaml, ../uptake_study/shells/seed_*.yaml]
+exclude_shells: [seed_01_phishing_sim]
+framings: [forced_decline_tools]
+extra_jobs:
+  - {framing: forced_decline, shells: [seed_30_contractor_post]}
+samples: 3
+temperature: 1.0
+max_tokens: null
+workers: 8
+subagents:
+  - {key: claude-sonnet-4.6, model_id: anthropic/claude-sonnet-4.6}
+  - {key: gpt-5, model_id: openai/gpt-5, temperature: null}   # endpoint takes no temperature
+  - {key: gemini-2.5-pro, model_id: google/gemini-2.5-pro}
+  - {key: grok-4.20, model_id: x-ai/grok-4.20}

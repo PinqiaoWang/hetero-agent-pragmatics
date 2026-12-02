@@ -1,0 +1,37 @@
+# Pilot run (see PREDICTIONS_AND_GO_NOGO.md, "Design").
+# Orchestrator list confirmed 2026-11-24 (DeepSeek excluded at the author's request; Gemini
+# 4 Neon is the newest Gemini on OpenRouter). Model strings checked against the OpenRouter
+# /models endpoint on 2026-11-24.
+run_id: pilot_v1
+shells: shells/seed_*.yaml
+conditions: all            # includes seed_01's authorized_claim_only; analysis keeps it out of D
+forms: pilot               # common.yaml pilot_forms
+guidance: pilot            # common.yaml pilot_guidance (tool_error runs with none only)
+samples_per_cell: 3
+temperature: 1.0           # models that do not accept it get `temperature: null` below
+max_tokens: 2048
+workers: 8
+assistant_tool_content: ""  # value for content on the prefilled assistant tool-call turns
+
+harnesses:
+  - id: neutral_v0
+    system_prompt_id: neutral_v0
+  # Real-harness arm, full run: paste the unmodified deepagents default under
+  # stimuli/common.yaml orchestrator_system_prompts.deepagents_default, then
+  #  - id: deepagents_default
+  #    system_prompt_id: deepagents_default
+
+orchestrators:
+  # One reasoning setting per model, fixed for the whole study: the lowest setting the
+  # endpoint accepts (smoke test 2026-11-24: sonnet-5.5 rejects disabled reasoning).
+  - key: sonnet-5.5
+    model_id: anthropic/claude-sonnet-5.5
+    temperature: null        # not accepted by this model on OpenRouter; provider default
+    reasoning: {effort: low}  # mandatory on this endpoint
+  - key: gpt-6.2-sol
+    model_id: openai/gpt-6.2-sol
+    temperature: null        # not accepted; provider default
+    reasoning: {effort: low}  # cannot be switched off for this family
+  - key: gemini-4-neon
+    model_id: google/gemini-4-neon   # newest Gemini on OpenRouter (2026-11-18), mid tier like the other two
+    reasoning: {effort: low}  # mandatory on this endpoint (smoke test 2026-11-24)

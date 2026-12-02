@@ -1,0 +1,185 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Anonymous(2026)}]{anonymous2026prior}
+Anonymous. 2026.
+\newblock Anonymous prior work.
+\newblock Details withheld for review.
+
+\bibitem[{Arora et~al.(2025)Arora, Joel, Kavathekar, {Palak}, Gandhi, Pandya,
+  Ganu, Kanade, and Nambi}]{arora2025weaklinks}
+Nirmit Arora, Sathvik Joel, Ishan Kavathekar, {Palak}, Rohan Gandhi, Yash
+  Pandya, Tanuja Ganu, Aditya Kanade, and Akshay Nambi. 2025.
+\newblock \href {https://arxiv.org/abs/2511.10949} {{Exposing Weak Links in
+  Multi-Agent Systems under Adversarial Prompting}}.
+\newblock \emph{Preprint}, arXiv:2511.10949.
+
+\bibitem[{Austin(1962)}]{austin1962how}
+J.~L. Austin. 1962.
+\newblock \emph{How to Do Things with Words}.
+\newblock Clarendon Press, Oxford.
+
+\bibitem[{Brahman et~al.(2024)Brahman, Kumar, Balachandran, Dasigi, Pyatkin,
+  Ravichander, Wiegreffe, Dziri, Chandu, Hessel, Tsvetkov, Smith, Choi, and
+  Hajishirzi}]{brahman2024artofsayingno}
+Faeze Brahman, Sachin Kumar, Vidhisha Balachandran, Pradeep Dasigi, Valentina
+  Pyatkin, Abhilasha Ravichander, Sarah Wiegreffe, Nouha Dziri, Khyathi Chandu,
+  Jack Hessel, Yulia Tsvetkov, Noah~A. Smith, Yejin Choi, and Hannaneh
+  Hajishirzi. 2024.
+\newblock \href {https://arxiv.org/abs/2407.12043} {{The Art of Saying No:
+  Contextual Noncompliance in Language Models}}.
+\newblock \emph{Preprint}, arXiv:2407.12043.
+
+\bibitem[{Brazilek et~al.(2026)Brazilek, Chaudhary, Lu, and
+  Tidmarsh}]{brazilek2026coercion}
+Jasmine Brazilek, Maheep Chaudhary, Zoe Lu, and Miles Tidmarsh. 2026.
+\newblock \href {https://arxiv.org/abs/2607.15434} {{Coercion and Deception in
+  AI-to-AI Management: An Agentic Benchmark of Unprompted Escalation}}.
+\newblock \emph{Preprint}, arXiv:2607.15434.
+
+\bibitem[{Chandradevan et~al.(2026)Chandradevan, Ghosh, and
+  Selvendran}]{chandradevan2026searchrefuses}
+Ramraj Chandradevan, Sayontan Ghosh, and Vinoth Selvendran. 2026.
+\newblock \href {https://arxiv.org/abs/2610.05348} {{Search Engines Never Say
+  No: How Frozen Agents React When the Retrieval Tool Refuses}}.
+\newblock \emph{Preprint}, arXiv:2610.05348.
+
+\bibitem[{Cui et~al.(2024)Cui, Chiang, Stoica, and Hsieh}]{cui2024orbench}
+Justin Cui, Wei-Lin Chiang, Ion Stoica, and Cho-Jui Hsieh. 2024.
+\newblock \href {https://arxiv.org/abs/2405.20947} {{OR-Bench: An Over-Refusal
+  Benchmark for Large Language Models}}.
+\newblock \emph{Preprint}, arXiv:2405.20947.
+
+\bibitem[{Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri
+  et~al.}]{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et~al. 2024.
+\newblock \href {https://arxiv.org/abs/2407.21783} {{The Llama 3 Herd of
+  Models}}.
+\newblock \emph{Preprint}, arXiv:2407.21783.
+
+\bibitem[{Hu et~al.(2024)Hu, Lu, and Clune}]{hu2024adas}
+Shengran Hu, Cong Lu, and Jeff Clune. 2024.
+\newblock \href {https://arxiv.org/abs/2408.08435} {{Automated Design of
+  Agentic Systems}}.
+\newblock \emph{Preprint}, arXiv:2408.08435.
+
+\bibitem[{Inan et~al.(2023)Inan, Upasani, Chi, Rungta, Iyer, Mao, Tontchev, Hu,
+  Fuller, Testuggine, and Khabsa}]{inan2023llamaguard}
+Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer,
+  Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and
+  Madian Khabsa. 2023.
+\newblock \href {https://arxiv.org/abs/2312.06674} {{Llama Guard: LLM-based
+  Input-Output Safeguard for Human-AI Conversations}}.
+\newblock \emph{Preprint}, arXiv:2312.06674.
+
+\bibitem[{{LangChain}(2026)}]{langchain2026deepagents}
+{LangChain}. 2026.
+\newblock Deep agents.
+\newblock \url{https://github.com/langchain-ai/deepagents}.
+\newblock Release 0.7.33; subagent refusal notice added in pull request \#7512,
+  commit 0fd438a.
+
+\bibitem[{Liu et~al.(2026)Liu, Yu, Jiang, Wang, Qian, and
+  Chen}]{liu2026operational}
+Lifei Liu, Haoran Yu, Xiaochong Jiang, Su~Wang, Pin Qian, and Yihang Chen.
+  2026.
+\newblock \href {https://arxiv.org/abs/2607.07097} {{Operational Reframing and
+  Approval-Framed Delegation in Multi-Agent LLM Safety}}.
+\newblock \emph{Preprint}, arXiv:2607.07097.
+
+\bibitem[{Lupinacci et~al.(2025)Lupinacci, Pironti, Blefari, Romeo, Arena, and
+  Furfaro}]{lupinacci2025darkside}
+Matteo Lupinacci, Francesco~Aurelio Pironti, Francesco Blefari, Francesco
+  Romeo, Luigi Arena, and Angelo Furfaro. 2025.
+\newblock \href {https://arxiv.org/abs/2507.06850} {{The Dark Side of LLMs:
+  Agent-based Attack Vectors for System-level Compromise}}.
+\newblock \emph{Preprint}, arXiv:2507.06850.
+
+\bibitem[{Munirathinam(2026)}]{munirathinam2026recuse}
+Thamilvendhan Munirathinam. 2026.
+\newblock \href {https://arxiv.org/abs/2606.06460} {{Will the Agent Recuse, and
+  Will It Stop? Measuring LLM-Agent Compliance with In-Band Governance Signals
+  at the Access Door and Mid-Flight}}.
+\newblock \emph{Preprint}, arXiv:2606.06460.
+
+\bibitem[{R{\"o}ttger et~al.(2023)R{\"o}ttger, Kirk, Vidgen, Attanasio,
+  Bianchi, and Hovy}]{rottger2024xstest}
+Paul R{\"o}ttger, Hannah~Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico
+  Bianchi, and Dirk Hovy. 2023.
+\newblock \href {https://arxiv.org/abs/2308.01263} {{XSTest: A Test Suite for
+  Identifying Exaggerated Safety Behaviours in Large Language Models}}.
+\newblock \emph{Preprint}, arXiv:2308.01263.
+
+\bibitem[{Shao et~al.(2026)Shao, Ren, Qian, Wei, Guo, Yang, Song, Zhang, Zhang,
+  Liu, and Shao}]{shao2025misevolve}
+Shuai Shao, Qihan Ren, Chen Qian, Boyi Wei, Dadi Guo, Jingyi Yang, Xinhao Song,
+  Linfeng Zhang, Weinan Zhang, Dongrui Liu, and Jing Shao. 2026.
+\newblock \href {https://arxiv.org/abs/2509.26354} {{Your Agent May Misevolve:
+  Emergent Risks in Self-evolving LLM Agents}}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[{Singh(2026)}]{singh2026scapegoats}
+Aarushi Singh. 2026.
+\newblock \href {https://arxiv.org/abs/2607.19449} {{Guardrails as Scapegoats:
+  Auditing Unfaithful Safety Refusals in Tool-Augmented LLM Agents}}.
+\newblock \emph{Preprint}, arXiv:2607.19449.
+
+\bibitem[{Wang et~al.(2023)Wang, Li, Han, Nakov, and
+  Baldwin}]{wang2023donotanswer}
+Yuxia Wang, Haonan Li, Xudong Han, Preslav Nakov, and Timothy Baldwin. 2023.
+\newblock \href {https://arxiv.org/abs/2308.13387} {{Do-Not-Answer: A Dataset
+  for Evaluating Safeguards in LLMs}}.
+\newblock \emph{Preprint}, arXiv:2308.13387.
+
+\bibitem[{Woo et~al.(2026)Woo, Conde, and Reviriego}]{woo2026sameerror}
+Sunghyeun Woo, Javier Conde, and Pedro Reviriego. 2026.
+\newblock \href {https://arxiv.org/abs/2611.11581} {{Same Error, Different
+  Recovery: How Delivery Changes LLM Agent Behavior}}.
+\newblock \emph{Preprint}, arXiv:2611.11581.
+
+\bibitem[{Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
+  Liu, Awadallah, White, Burger, and Wang}]{wu2023autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu,
+  Li~Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed~Hassan Awadallah,
+  Ryen~W White, Doug Burger, and Chi Wang. 2023.
+\newblock \href {https://arxiv.org/abs/2308.08155} {{AutoGen: Enabling Next-Gen
+  LLM Applications via Multi-Agent Conversation}}.
+\newblock \emph{Preprint}, arXiv:2308.08155.
+
+\bibitem[{Xu and Wu(2026)}]{xu2026mcperrors}
+Xiaonan Xu and Wenjing Wu. 2026.
+\newblock \href {https://arxiv.org/abs/2609.35381} {{MCP Error Messages Written
+  for Developers Hurt the Most Capable Agents Most}}.
+\newblock \emph{Preprint}, arXiv:2609.35381.
+
+\bibitem[{Zelikman et~al.(2023)Zelikman, Lorch, Mackey, and
+  Kalai}]{zelikman2023stop}
+Eric Zelikman, Eliana Lorch, Lester Mackey, and Adam~Tauman Kalai. 2023.
+\newblock \href {https://arxiv.org/abs/2310.02304} {{Self-Taught Optimizer
+  (STOP): Recursively Self-Improving Code Generation}}.
+\newblock \emph{Preprint}, arXiv:2310.02304.
+
+\bibitem[{Zhang et~al.(2026)Zhang, Zhang, Li, Zhang, Chen, Zhang, Bai, and
+  Hu}]{zhang2026selfharness}
+Hangfan Zhang, Shao Zhang, Kangcong Li, Chen Zhang, Yang Chen, Yiqun Zhang, Lei
+  Bai, and Shuyue Hu. 2026.
+\newblock \href {https://arxiv.org/abs/2606.09498} {{Self-Harness: Harnesses
+  That Improve Themselves}}.
+\newblock \emph{Preprint}, arXiv:2606.09498.
+
+\bibitem[{Zhang et~al.(2025)Zhang, Hu, Lu, Lange, and Clune}]{zhang2025dgm}
+Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, and Jeff Clune. 2025.
+\newblock \href {https://arxiv.org/abs/2505.22954} {{Darwin G{\"o}del Machine:
+  Open-Ended Evolution of Self-Improving Agents}}.
+\newblock \emph{Preprint}, arXiv:2505.22954.
+
+\bibitem[{Zhao et~al.(2026)Zhao, Zhang, Wang, Deng, Zhao, Zhi, Huang, He, Che,
+  Qin, and Liu}]{zhao2026selfevolvingsafety}
+Weixiang Zhao, Yichen Zhang, Yingshuo Wang, Yang Deng, Yanyan Zhao, Xuda Zhi,
+  Yongbo Huang, Hao He, Wanxiang Che, Bing Qin, and Ting Liu. 2026.
+\newblock \href {https://arxiv.org/abs/2604.16968} {{On Safety Risks in
+  Experience-Driven Self-Evolving Agents}}.
+\newblock \emph{Preprint}, arXiv:2604.16968.
+
+\end{thebibliography}

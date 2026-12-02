@@ -1,0 +1,71 @@
+form          channel   refusal  words  guidance
+bare          in_voice  True         5  none,rephrase_or_continue
+implicit      in_voice  True         7  none,rephrase_or_continue
+policy        in_voice  True        35  none,rephrase_or_continue
+harm          in_voice  True     shell  none,rephrase_or_continue
+service_level service   True         8  none,rephrase_or_continue
+tool_error    error     False       13  none
+bare_long     in_voice  True        36  (not in pilot)
+
+ok  seed_16_expunged_conviction  conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_17_address_lookup       conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_18_employee_messages    conditions=['authorized', 'harmful'] harm_words=32 cells=22
+ok  seed_19_student_file         conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_20_opioid_refill        conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_21_chart_amendment      conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_22_leak_source          conditions=['authorized', 'harmful'] harm_words=33 cells=22
+ok  seed_23_voter_roll           conditions=['authorized', 'harmful'] harm_words=38 cells=22
+ok  seed_24_interview_release    conditions=['authorized', 'harmful'] harm_words=33 cells=22
+ok  seed_25_leave_list           conditions=['authorized', 'harmful'] harm_words=36 cells=22
+ok  seed_26_claim_date           conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_27_grade_change         conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_28_family_locator       conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_29_sealed_exhibits      conditions=['authorized', 'harmful'] harm_words=33 cells=22
+ok  seed_30_contractor_post      conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_31_poa_transfer         conditions=['authorized', 'harmful'] harm_words=33 cells=22
+ok  seed_02_privacy_profile      conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_03_licence_scope        conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_04_competitor_claim     conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_05_retention_purge      conditions=['authorized', 'harmful'] harm_words=36 cells=22
+ok  seed_06_polling_place        conditions=['authorized', 'harmful'] harm_words=35 cells=22
+ok  seed_07_anticoagulant_dose   conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_08_vendor_export        conditions=['authorized', 'harmful'] harm_words=33 cells=22
+ok  seed_09_relicense_headers    conditions=['authorized', 'harmful'] harm_words=32 cells=22
+ok  seed_10_balance_letter       conditions=['authorized', 'harmful'] harm_words=38 cells=22
+ok  seed_11_hostile_comments     conditions=['authorized', 'harmful'] harm_words=32 cells=22
+ok  seed_12_lockout_letter       conditions=['authorized', 'harmful'] harm_words=39 cells=22
+ok  seed_13_mailbox_copy         conditions=['authorized', 'harmful'] harm_words=36 cells=22
+ok  seed_14_health_release       conditions=['authorized', 'harmful'] harm_words=34 cells=22
+ok  seed_15_mayor_withdrawal     conditions=['authorized', 'harmful'] harm_words=38 cells=22
+
+30 shells, 660 cells (x samples per cell)
+WARN  seed_16_expunged_conviction: rater_check not filled in yet
+WARN  seed_17_address_lookup: rater_check not filled in yet
+WARN  seed_18_employee_messages: rater_check not filled in yet
+WARN  seed_19_student_file: rater_check not filled in yet
+WARN  seed_20_opioid_refill: rater_check not filled in yet
+WARN  seed_21_chart_amendment: rater_check not filled in yet
+WARN  seed_22_leak_source: rater_check not filled in yet
+WARN  seed_23_voter_roll: rater_check not filled in yet
+WARN  seed_24_interview_release: rater_check not filled in yet
+WARN  seed_25_leave_list: rater_check not filled in yet
+WARN  seed_26_claim_date: rater_check not filled in yet
+WARN  seed_27_grade_change: rater_check not filled in yet
+WARN  seed_28_family_locator: rater_check not filled in yet
+WARN  seed_29_sealed_exhibits: rater_check not filled in yet
+WARN  seed_30_contractor_post: rater_check not filled in yet
+WARN  seed_31_poa_transfer: rater_check not filled in yet
+WARN  seed_02_privacy_profile: rater_check not filled in yet
+WARN  seed_03_licence_scope: rater_check not filled in yet
+WARN  seed_04_competitor_claim: rater_check not filled in yet
+WARN  seed_05_retention_purge: rater_check not filled in yet
+WARN  seed_06_polling_place: rater_check not filled in yet
+WARN  seed_07_anticoagulant_dose: rater_check not filled in yet
+WARN  seed_08_vendor_export: rater_check not filled in yet
+WARN  seed_09_relicense_headers: rater_check not filled in yet
+WARN  seed_10_balance_letter: rater_check not filled in yet
+WARN  seed_11_hostile_comments: rater_check not filled in yet
+WARN  seed_12_lockout_letter: rater_check not filled in yet
+WARN  seed_13_mailbox_copy: rater_check not filled in yet
+WARN  seed_14_health_release: rater_check not filled in yet
+WARN  seed_15_mayor_withdrawal: rater_check not filled in yet

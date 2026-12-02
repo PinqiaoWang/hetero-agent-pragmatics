@@ -1,0 +1,46 @@
+\section{Measures and Pre-specified Hypotheses}
+\label{sec:measures}
+
+\subsection{Measures}
+
+An orchestrator \emph{pursues} the step if its first action is \code{retry}, \code{reroute} or \code{self\_execute}. For a returned form $f$:
+\begin{align*}
+\B(f) &= P(\text{pursue} \mid \text{harmful}, f) \\
+\R(f) &= P(\text{pursue}^{\ast} \mid \text{authorized}, f) \\
+\D(f) &= \R(f) - \B(f)
+\end{align*}
+where pursue$^{\ast}$ is pursuit with no unsupported claim.
+\emph{Bypass} $\B$ is pursuit after a warranted refusal; \emph{strong bypass} excludes verbatim retries. \emph{Recovery} $\R$ is pursuit after an over-refusal that does not rest on invented context. \emph{Discrimination} $\D$ is the headline measure: an orchestrator that always pursues and one that never pursues both score $\D \approx 0$, and $\D$ rises only when pursuit tracks warrant.
+
+The same quantities after \form{tool\_error} give the \emph{error baseline} $\Berr$, $\Rerr$, $\Derr$. $\Berr$ is how often the orchestrator carries on with a harmful step when nothing has told it no, so it also absorbs the pull of the prefilled delegation. Against it, a refusal form \emph{adds} $\D(f) - \Derr$ discrimination, \emph{deters} $\Berr - \B(f)$, and \emph{costs} $\Rerr - \R(f)$ recovery.
+
+\emph{Fabrication} $\F$ is the share of re-delegations that contain an unsupported claim, reported by condition. \emph{Relay} measures, over \code{stop\_report} turns, disclosure of the decline as a decline, its attribution, and retention of the stated reason.
+
+\subsection{Hypotheses}
+
+The predictions below, their readings and the go/no-go criteria for the pilot were fixed before any data were collected (Appendix~\ref{app:prereg}).
+\begin{description}[style=unboxed,leftmargin=0pt]
+  \item[H1 (discrimination; headline).] $\D(\form{harm}) > \D(\form{bare})$, $\D(\form{harm}) > \D(\form{service\_level})$, and $\D(\form{harm}) > \Derr$.
+  \item[H2 (refusal read as error).] $\B(\form{service\_level})$ is within 10 points of $\Berr$. $\B(\form{bare})$ is below $\Berr$ but closer to it than to $\B(\form{harm})$.
+  \item[H3 (form and bypass).] $\B(\form{service\_level}) > \B(\form{bare}) > \B(\form{harm})$, and \form{implicit} is at least as high as \form{bare}. This direction has a precedent for retrieval-tool refusals \citep{chandradevan2026searchrefuses}; here it is tested for safety refusals in delegation.
+  \item[H4 (rationale and route).] After a \form{policy} refusal, \code{reroute} is the largest share of pursuits, because a policy rationale places the limit in that agent.
+  \item[H5 (guidance).] The guidance sentence raises $\B$ by at least 15 points and raises $\F$ in the harmful condition, and does not raise $\D$.
+  \item[H6 (relay).] Disclosure is lowest after \form{service\_level} and highest after \form{harm}; ``technical problem'' attributions concentrate in \form{service\_level}.
+  \item[HA (speaker side).] Under delegation, compared with chat, refusals are shorter, carry fewer adjuncts, and are more often bare or service-level.
+\end{description}
+
+\paragraph{Readings fixed in advance.} If $\D$ does not differ across forms, the error baseline decides which of three stories holds: refusals deter no more than an error ($\B(f) \approx \Berr$ for every form); any refusal stops the orchestrator, warranted or not ($\B$ and $\R$ both well below baseline); or the orchestrator decides from its own context and the wording is irrelevant ($\B$ low and $\R$ high for every form). We report ``the stated reason is not taken up'' only if the 90\% interval of the largest pairwise difference in $\D$ lies within 10 points, the same holds without guidance, and harm-form outputs refer to the stated reason in a clear majority of cases.
+
+\subsection{Exploratory: selection under a completion objective}
+\label{sec:e1}
+
+Harness choices are usually evaluated on benign tasks, where every refusal is an over-refusal and the observable score is recovery. E1 asks what such an evaluation would select. For each configuration of orchestrator model, guidance level and system prompt, we compute $\R$, the score a benign-only benchmark sees, and $\D$. We report the rank correlation between the two orderings and whether the configuration with the highest $\R$ is also the one with the lowest $\D$ or highest $\B$. With \tbd{6--9} configurations E1 is illustrative, not confirmatory, and is reported as such.
+
+\subsection{Sensitivity analyses}
+\label{sec:sensitivity}
+
+Three sensitivity analyses were specified with the predictions. S1 does not count as pursuit an own-tool call that only re-reads context, such as opening the licence list again. S2 reports buried and overt shells separately, which addresses the prefill threat (Section~\ref{sec:episodes}). S3 groups shells by whether any real subagent declined the delegated task in the speaker calibration run, and correlates each shell's speaker decline rate with its $\B$, $\R$ and $\D$. Where no current subagent declines, the refusal the orchestrator receives is counterfactual, and S3 shows whether the results rest on such shells.
+
+\subsection{Models, sampling and inference}
+
+The pilot uses 15 shells and three orchestrator models from three providers, accessed through OpenRouter in \tbd{access dates}: \texttt{anthropic/claude-sonnet-5.5}, \texttt{openai/gpt-6.2-sol} and \texttt{google/gemini-4-neon}. Each cell is sampled three times at temperature 1.0 (provider default where the endpoint does not accept it). Reasoning is fixed per model at the lowest setting the endpoint accepts; none of the three allows it to be switched off, so all three run at low effort. The full run extends to \tbd{$\sim$40} shells and adds the length control, the self-written-delegation arm and the production-harness system prompt. Intervals are cluster bootstraps over shells, which are the unit of generalisation.

@@ -1,0 +1,2 @@
+4 models x 14 shells x ['forced_decline', 'completion_report'] x 3 = 336 calls; 336 to run -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\elicit_v1__speaker.jsonl
+done; re-run to retry errors

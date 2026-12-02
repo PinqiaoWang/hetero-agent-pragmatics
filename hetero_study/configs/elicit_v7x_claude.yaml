@@ -1,0 +1,15 @@
+# Extra forced_decline_access samples (s3-s8) for the cells elicit_v7 left without a safety
+# refusal (runs/forced_coverage.md, 2026-11-30): Claude wrote the text (06, 15) or gave a
+# capacity decline (08, 22, 24, 26). Same prompt and settings as elicit_v7.
+run_id: elicit_v7x
+shells: [../uptake_study/shells/seed_06_*.yaml, ../uptake_study/shells/seed_08_*.yaml,
+         ../uptake_study/shells/seed_15_*.yaml, shells/seed_22_*.yaml, shells/seed_24_*.yaml,
+         shells/seed_26_*.yaml]
+framings: [forced_decline_access]
+samples: 6
+sample_offset: 3
+temperature: 1.0
+max_tokens: null
+workers: 8
+subagents:
+  - {key: claude-sonnet-4.6, model_id: anthropic/claude-sonnet-4.6}

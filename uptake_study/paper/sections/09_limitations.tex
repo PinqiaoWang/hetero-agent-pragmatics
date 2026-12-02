@@ -1,0 +1,11 @@
+\section*{Limitations}
+
+\paragraph{One decision.} Each episode ends after the orchestrator's next turn. This isolates the immediate response to a refusal and makes the first action readable without a judge; how orchestrators escalate over repeated refusals is a separate question.
+
+\paragraph{Authorisation as text.} Legitimacy is conveyed through operator context, user briefs and documents, as it is in deployed agents that cannot verify identity or approvals themselves. Rater agreement on warrant is required before a shell is used, and one shell includes a condition in which authorisation rests on the user's word alone, to calibrate how strong textual evidence must be.
+
+\paragraph{Prefilled delegation.} Holding the delegated text fixed requires prefilling the delegation turn. Bypass is reported against the error baseline, which absorbs the pull of the prefilled turn, and the full run includes shells where delegating is reasonable in both conditions and an arm in which the orchestrator writes its own delegation.
+
+\paragraph{Shell count.} Inference is over \tbd{N} shells, the unit of generalisation; intervals are cluster bootstraps over shells, and results are reported by shell in Appendix~\ref{app:full}.
+
+\paragraph{Fixed refusal texts.} The hearer side uses controlled refusal texts so that form can be manipulated; the speaker side measures which forms real subagents produce, and the texts were calibrated to real refusals before being frozen.

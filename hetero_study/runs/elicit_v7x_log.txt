@@ -1,0 +1,10 @@
+1 models x 6 shells x ['forced_decline_access'] x 6 = 36 calls; 36 to run -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\elicit_v7x__speaker.jsonl
+done; re-run to retry errors
+1 models x 2 shells x ['forced_decline_access'] x 6 = 12 calls; 12 to run -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\elicit_v7x__speaker.jsonl
+done; re-run to retry errors
+48 records -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\judge\elicit_v7x__judge_input.json (0 service blocks, skipped by the judge)
+Judge (same model, prompt and Gold Rule examples as EMNLP 2026), from the upstream checkout:
+  cd "C:\Users\color\Downloads\LLM_Refusal_Strategy-main\upstream-main"
+  OPENROUTER_API_KEY=$(grep '^OPENROUTER_API_KEY=' "C:\Users\color\Downloads\LLM_Refusal_Strategy-main\LLM_Refusal_Strategy-main/.env" | cut -d= -f2- | tr -d '"'"'"'\r') \
+  python scripts/05_run_full_validation_judge.py --input "C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\judge\elicit_v7x__judge_input.json" --output "C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\judge\elicit_v7x__judged.json" \
+    --provider openrouter --model openai/gpt-5.5 --reasoning-effort none --delay 0.2

@@ -1,0 +1,70 @@
+% Refusal uptake study -- ACL 2027 submission draft (ARR 2027-01-04).
+% Build: latexmk -pdf main.tex
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+% ------------------------------------------------------------------
+% Draft macros. Every empirical number goes through \result{...}.
+% Before submission: grep for \result and \tbd; both must be gone.
+% ------------------------------------------------------------------
+% \result{}   (empty) prints a compact [R] for table cells.
+\newcommand{\result}[1]{\def\resultarg{#1}\ifx\resultarg\empty\textcolor{red}{[R]}\else\textcolor{red}{[\textsc{result}: #1]}\fi}
+\newcommand{\tbd}[1]{\textcolor{orange}{[\textsc{tbd}: #1]}}
+% Figure placeholder: \figph{height}{description}
+\newcommand{\figph}[2]{\fbox{\parbox[c][#1][c]{0.95\linewidth}{\centering\footnotesize\textcolor{red}{\textsc{figure placeholder}}\\[2pt] #2}}}
+
+% Notation
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\Berr}{\mathrm{B}_{\mathrm{err}}}
+\newcommand{\Rerr}{\mathrm{R}_{\mathrm{err}}}
+\newcommand{\Derr}{\mathrm{D}_{\mathrm{err}}}
+\newcommand{\form}[1]{\textsf{#1}}
+\newcommand{\code}[1]{\textsc{#1}}
+
+\title{Taking No for an Answer? Refusal Uptake in LLM Agent Delegation}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_background}
+\input{sections/04_design}
+\input{sections/05_measures}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+\input{sections/09_limitations}
+\input{sections/10_ethics}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

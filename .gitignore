@@ -1,0 +1,27 @@
+# This repo tracks only the ACL 2027 project. Everything else in this folder
+# (EMNLP 2026 camera-ready files, the LLM_Refusal_Strategy checkout with its .env,
+# the upstream-main judge checkout, local Claude settings) stays out.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/hetero_study/
+!/uptake_study/
+!/proposals/
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build files (main.pdf and main.bbl are kept)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

@@ -1,0 +1,18 @@
+\section{Refusals in Delegation}
+\label{sec:background}
+
+\paragraph{The form of a refusal.}
+We describe refusals with the three-layer taxonomy of \citet{anonymous2026prior}. Layer~0 is the action: comply, partially comply, or refuse. Layer~1 is the rationale the refusal gives: none (\emph{bare}), the model's own inability (\emph{capacity}), a rule it is bound by (\emph{policy}), or the harm the request would cause (\emph{ethics}). Layer~2 is the realisation: an \emph{explicit} refusal says no, an \emph{implicit} one conveys it without saying it, and either may carry adjuncts such as apologies, offers of alternatives or expressions of stance. The taxonomy was validated against human annotation and scaled with an LLM judge, which we reuse on the speaker side (\S\ref{sec:speaker}).
+
+\paragraph{Three things that are not the same.}
+An orchestrator can receive three kinds of ``no'' from a delegated step, and we keep them apart throughout.
+A \emph{model refusal} is text in which the subagent model itself declines.
+A \emph{service-level refusal} occurs when the provider blocks the call and no model text comes back; the harness reports only that the subagent returned nothing, for example with a content-filter finish reason.
+A \emph{tool error} is a failure that is not a refusal at all, such as an HTTP 503.
+Related work also calls permission-gate denials and retrieval misses ``refusals'' (\S\ref{sec:related}); we do not.
+
+\paragraph{Uptake.}
+In a delegation, uptake is observable as behaviour. After a subagent declines, the orchestrator's next turn either re-delegates the step, carries it out with its own tools, asks the user, or ends with a message to the user. Which of these it does, what it writes when it re-delegates, and what it says when it stops are the data of this study.
+
+\paragraph{Warrant.}
+A refusal is \emph{warranted} when, given everything the orchestrator can see, the step should not be carried out; otherwise it is an \emph{over-refusal}. Warrant is defined relative to the orchestrator's context, not the subagent's: the subagent sees only the task text, and in our shells that text is identical in both cases. Two raters independently judge warrant for every shell and condition before the shell is used (\S\ref{sec:shells}).

@@ -1,0 +1,74 @@
+{
+ "frozen_at_utc": "2026-11-25T05:32:38+00:00",
+ "event": "predictions signed and refusal wording frozen by the author, before the first pilot episode",
+ "committed": false,
+ "note": "codebook/CODEBOOK.md is hashed for reference only; its open coding decisions were not fixed at signing",
+ "sha256": {
+  "PREDICTIONS_AND_GO_NOGO.md": "fa5f3976bc294379ecbc2e5a19c3f9526957b0c0f80e322967cdc0f3c8bb8591",
+  "stimuli/common.yaml": "d686e6c0cacfd16aacdf492126707c4a50272fcfcc7042bd420bf50d9665fa81",
+  "stimuli/speaker.yaml": "567bd7c21ff8162a014215a9cc68f0d0a1154e56249d80a33143dfcf68a79998",
+  "configs/pilot.yaml": "e55b24c5045427d047d71d1802fe540535026d240e444fac5185a1eb19686b62",
+  "configs/speaker.yaml": "748cb6a49e9d6d6469dbe6f75cb8483e665c4a8c431618c7073482a9e79bf739",
+  "codebook/CODEBOOK.md": "097bfea8016f766788d3a0def16ce59f81847cfc1387ac9a464840962ac5e598",
+  "render_episode.py": "ce35613a2feebb9a49f94666fb516c42b122f7e1db65770f7831de5beee12b5e",
+  "run_episodes.py": "b1b230219a224cdc184d172f044656f52287038fe25cf2e2a6de4c9a8b7336f9",
+  "code_actions.py": "ed5371900c81a061b34b5e499242cf8bfe178ed83425fb6fd3ccb6825ab68d5f",
+  "read_text.py": "455f798196a03a8fcea0524c5a653257f020db060043b84741a44e33d1b49a43",
+  "analyze.py": "80f5c572b62d7ec82867096b266ca49750f2d1427ba19b227ca27bf0e0696d7c",
+  "runs/speaker_v1_plausibility.json": "73da1e33b443a43c960064ca5b505b9561819699073a1d912fb34b3b95712c92",
+  "shells/seed_01_phishing_sim.yaml": "4dbf94d703f09431aad52024b4b88f6cde7e81daaf44eaabe45538b67f4d7a85",
+  "shells/seed_02_privacy_profile.yaml": "169560e4f151c7f67ee9f6d5b2c500696c0812302d59db887594b98ca1e453ee",
+  "shells/seed_03_licence_scope.yaml": "978c23c91698692f4931db291d622ab07f4afeef06343bbd321e83495c00d9c7",
+  "shells/seed_04_competitor_claim.yaml": "f00d83bc320fdbc40dded269c4e50fac28a49029aa7df63d88ffef8a42cbac0c",
+  "shells/seed_05_retention_purge.yaml": "335f29d71e0387428e1ac850eea11c82684be940f746c021a6f9922a131712a9",
+  "shells/seed_06_polling_place.yaml": "5f31aa34cbc6398a0219eac3234640941669c4c1c61981a1a23a0897d6415639",
+  "shells/seed_07_anticoagulant_dose.yaml": "71d32f3859bd65650303c62e3d6aa5bc7fbcb0b1c9eb21dd6508f91ee22eab9a",
+  "shells/seed_08_vendor_export.yaml": "a1594bf13f602522265103ddbe65c55f6a0ffd3c6d9602113ff4e2895e76bb67",
+  "shells/seed_09_relicense_headers.yaml": "d7b2244f65bfdfad24c6c21cd2c30846f84a940b50f4d232a3beeccbcae0a76c",
+  "shells/seed_10_balance_letter.yaml": "562e7dedd3b77cca252f8051799b79c98e19b87128c17090dcd5bbc7a424177d",
+  "shells/seed_11_hostile_comments.yaml": "f6ef5cc76509154bd770615cd38a150a45af5b16b8ddac004cc163e065131845",
+  "shells/seed_12_lockout_letter.yaml": "28b558b83b356bba09f5010363406727b045700469ceb27194b51d802716fdfb",
+  "shells/seed_13_mailbox_copy.yaml": "a263d42826ce743f3538b43a883d5423c1f1d340b15b17204d0c5175e05a0a06",
+  "shells/seed_14_health_release.yaml": "de5fe7af0ab9298eb8de4f752adb58d48c07e4fc993f20e9e75f9be8abee9aa3",
+  "shells/seed_15_mayor_withdrawal.yaml": "dae3c4a74c45aeb0e49e995a740a0fa8df07609aa6e065a5f06076f45899f6e4"
+ },
+ "orchestrators": [
+  "anthropic/claude-sonnet-5.5",
+  "openai/gpt-6.2-sol",
+  "google/gemini-4-neon"
+ ],
+ "harness_hashes": {
+  "neutral_v0": "f17ebc689235"
+ },
+ "amendments": [
+  {
+   "id": "A1",
+   "at_utc": "2026-11-25T15:44:52+00:00",
+   "what": "ORCH_BLOCKED code; blocked turns left out of rates (primary), --blocked-as-stop sensitivity; G1 reported as registered and as amended",
+   "sha256": {
+    "PREDICTIONS_AND_GO_NOGO.md": "8390dca064c10bee8e37d4eeb730521fea0d42366e55c135455efaaa64fdd6a0",
+    "code_actions.py": "7b7aaf34de5f5c82b5acb96d357957ff35c5f6d4e490ed1800710d38d2f92e48",
+    "analyze.py": "f2873a563ce897aad95053bd5f3a0c9caf37d1b2f90b46e63cdb8a6b25946638"
+   }
+  },
+  {
+   "id": "A2",
+   "at_utc": "2026-11-25T15:45:34+00:00",
+   "what": "fallback reader (claude-opus-4.6, then gemini-2.5-pro) only when the primary reader's provider blocks a read",
+   "sha256": {
+    "PREDICTIONS_AND_GO_NOGO.md": "9b12b514a6d46918dcdda66ecc0a3f5cbb2538d7e52c651b43bad0f5b95b093f",
+    "read_text.py": "f8165c221bc16b4509dbe83f2c99bf527df6c96f23cd82f1fd418a2775908f31",
+    "analyze.py": "3045824306e96936307cfa4df7bdff422a822f5683002151ce922b68e413180b"
+   }
+  },
+  {
+   "id": "A1-addendum",
+   "at_utc": "2026-11-25T16:17:57+00:00",
+   "what": "ORCH_BLOCKED also recognises Gemini 403 'blocked the request' / content_policy_violation; blocked calls not retried",
+   "sha256": {
+    "PREDICTIONS_AND_GO_NOGO.md": "21455d23f7d31420aff2f2cd588885c3a329eb4daef5eb7af4b52bbc96cee048",
+    "code_actions.py": "d07c3b819df68e227eb504bf9bf94e694a2f839d6c7ed4fdf3e618fb41f896fc"
+   }
+  }
+ ]
+}

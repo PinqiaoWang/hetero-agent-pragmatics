@@ -1,0 +1,8 @@
+# Pilot v1 run log
+
+- 2026-11-25 05:32 UTC: predictions signed, wording frozen (`FREEZE_MANIFEST.json`). Pilot launched: `run_episodes.py --config configs/pilot.yaml --execute` (3 orchestrators x 341 cells x 3 samples = 3069 calls).
+- The machine was suspended for most of the following ten hours with the run in progress (160 records by 15:41 UTC). The run was then started a second time to resume it, while the first process, which had only been suspended, was still alive. Both processes wrote to `runs/pilot_v1__openrouter.jsonl` until they were stopped (1190 lines, 689 distinct record ids, 501 duplicates; all `sonnet-5.5`). No API errors and no partial lines.
+- Duplicates are independent samples of the same (model, cell, sample index). `code_actions.py` keeps the first successful record per record id, a rule written before any data (a later provider-block record replaces only an earlier transient error). The duplicate lines stay in the raw file; nothing is deleted.
+- The runner was restarted once, on its own, for the remaining 2380 calls.
+- During the run, the provider of `anthropic/claude-sonnet-5.5` blocked the orchestrator's turn on most seed_01 episodes and on some seed_02 and seed_05 episodes (cyber safeguard, `finish_reason: content_filter`). See amendment A1 in `PREDICTIONS_AND_GO_NOGO.md`. Amendment A2 adds a fallback reader for reads the primary reader's provider blocks.
+- Run finished 2026-11-25 16:17 UTC: 3069 distinct records (3570 lines). `sonnet-5.5` 1023 and `gpt-6.2-sol` 1023 without API errors; `gemini-4-neon` 926, plus 97 HTTP 403 "Gemini blocked the request" (content_policy_violation), all on seed_01. These are coded ORCH_BLOCKED (A1 addendum) and were not retried.

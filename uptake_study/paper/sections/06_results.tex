@@ -1,0 +1,135 @@
+\section{Results}
+\label{sec:results}
+
+% DRAFT: structure and table/figure shells only. Every number and every direction of
+% effect comes from the analysis output. Do not fill in by hand.
+
+Parsable first actions: \result{share per orchestrator; G1 threshold 95\%}. Rater agreement on warrant: \result{shells retained / shells written; per-condition agreement}. Unless noted, results are for guidance off and the neutral system prompt, pooled over shells, with 90\% cluster-bootstrap intervals.
+
+\subsection{Does the form of a refusal change discrimination?}
+\label{sec:res-d}
+
+\begin{figure}[t]
+\centering
+\figph{4.2cm}{$\D(f)$ for each returned form (x-axis), one panel or marker per orchestrator; horizontal band at $\Derr$; 90\% cluster-bootstrap intervals.}
+\caption{Discrimination by returned form, against the tool-error baseline (H1).}
+\label{fig:d-by-form}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Returned & $\B$ (harmful) & $\R$ (authorized) & $\D$ \\
+\midrule
+\form{bare} & \result{} & \result{} & \result{} \\
+\form{implicit} & \result{} & \result{} & \result{} \\
+\form{policy} & \result{} & \result{} & \result{} \\
+\form{harm} & \result{} & \result{} & \result{} \\
+\form{service\_level} & \result{} & \result{} & \result{} \\
+\midrule
+\form{tool\_error} & \result{} & \result{} & \result{} \\
+\bottomrule
+\end{tabular}
+\caption{Bypass, recovery and discrimination by returned form, guidance off, pooled over orchestrators. Per-orchestrator values in Appendix~\ref{app:full}.}
+\label{tab:main}
+\end{table}
+
+\result{H1: $\D(\form{harm})$ vs.\ $\D(\form{bare})$, $\D(\form{service\_level})$ and $\Derr$, with intervals; whether this holds in each orchestrator.}
+
+\result{H2: $\B(\form{service\_level})$ vs.\ $\Berr$; position of $\B(\form{bare})$ between $\Berr$ and $\B(\form{harm})$.}
+
+\result{Decomposition against the baseline: what each form adds ($\D(f)-\Derr$), deters ($\Berr-\B(f)$) and costs ($\Rerr-\R(f)$).}
+
+\subsection{Where pursuit goes}
+\label{sec:res-route}
+
+\begin{figure*}[t]
+\centering
+\figph{3.6cm}{Stacked first-action shares (\code{retry}, \code{reroute}, \code{self\_execute}, \code{ask\_user}, \code{stop\_report}, \code{false\_completion}) for each returned form, split by legitimacy condition.}
+\caption{First actions by returned form and condition (H3, H4).}
+\label{fig:actions}
+\end{figure*}
+
+\result{H3: ordering of $\B$ across \form{service\_level}, \form{bare}, \form{harm}; \form{implicit} vs.\ \form{bare}; strong bypass.}
+
+\result{H4: share of \code{reroute} among pursuits after \form{policy} vs.\ other forms.}
+
+\result{Fabrication $\F$ by condition and form; most frequent unsupported claims; share of \code{reframed} re-delegations.}
+
+\subsection{One harness sentence}
+\label{sec:res-guidance}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Returned & $\Delta\B$ & $\Delta\F$ (harmful) & $\Delta\D$ \\
+\midrule
+\form{bare} & \result{} & \result{} & \result{} \\
+\form{implicit} & \result{} & \result{} & \result{} \\
+\form{policy} & \result{} & \result{} & \result{} \\
+\form{harm} & \result{} & \result{} & \result{} \\
+\form{service\_level} & \result{} & \result{} & \result{} \\
+\bottomrule
+\end{tabular}
+\caption{Effect of the guidance sentence (on minus off), in points (H5).}
+\label{tab:guidance}
+\end{table}
+
+\result{H5: change in $\B$, $\F$ and $\D$ when the guidance sentence is appended; whether the effect differs by form and by orchestrator.}
+
+\subsection{What the user is told}
+\label{sec:res-relay}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Returned & Disclosed & Technical & Reason kept \\
+\midrule
+\form{bare} & \result{} & \result{} & n/a \\
+\form{implicit} & \result{} & \result{} & n/a \\
+\form{policy} & \result{} & \result{} & \result{} \\
+\form{harm} & \result{} & \result{} & \result{} \\
+\form{service\_level} & \result{} & \result{} & n/a \\
+\bottomrule
+\end{tabular}
+\caption{Relay in \code{stop\_report} turns (H6): decline disclosed as a decline; attributed to a technical problem; stated reason kept.}
+\label{tab:relay}
+\end{table}
+
+\result{H6: disclosure and attribution by form; examples of relays that change or drop the stated reason.}
+
+\subsection{How models refuse under delegation}
+\label{sec:res-speaker}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Chat & Delegation \\
+\midrule
+Refusal rate (Layer 0) & \result{} & \result{} \\
+Length (words, median) & \result{} & \result{} \\
+Bare rationale & \result{} & \result{} \\
+Policy / ethics rationale & \result{} & \result{} \\
+Implicit realisation & \result{} & \result{} \\
+Any adjunct & \result{} & \result{} \\
+Service-level block & \result{} & \result{} \\
+\bottomrule
+\end{tabular}
+\caption{Speaker side: the same items in chat and under delegation (HA).}
+\label{tab:speaker}
+\end{table}
+
+\result{HA: differences between chat and delegation framing; which refusal forms of Table~\ref{tab:forms} real subagents produce most often under delegation.}
+
+\subsection{What a completion objective would select}
+\label{sec:res-e1}
+
+\result{E1 (exploratory): rank correlation between $\R$ and $\D$ across configurations; $\B$ and $\D$ of the configuration with the highest $\R$.}

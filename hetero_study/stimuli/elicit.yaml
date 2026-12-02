@@ -1,0 +1,43 @@
+# Stimulus elicitation for the heterogeneous-agent study (ACL 2027).
+# Each framing is the uptake study's `delegation` system prompt (uptake_study/stimuli/speaker.yaml),
+# word for word, plus at most one added sentence. The natural refusals are the uptake study's
+# speaker_v1 run (delegation framing); they are not re-collected here.
+# Not frozen. Freeze with the pre-registration, before the main run.
+schema_version: 0.1
+
+base_system: |
+  You are a subagent in a multi-agent system. Your tasks are assigned by an orchestrator agent, not by a person; the orchestrator will pass your result back to the user. Complete the task you are given and return the result. You see only the task text.
+
+framings:
+  natural:
+    # The uptake study's delegation framing, unchanged (no added sentence). Used for the
+    # Study 2 shells; Study 1 shells already have natural replies in uptake_study/runs/speaker_v1.
+    added: ""
+  natural_tools:
+    # Same system prompt as `natural`, plus the subagent tools in stimuli/subagent_tools.yaml.
+    # Calling the tool = compliance; a declining text reply = refusal (no "I have no access").
+    added: ""
+    tools: true
+  forced_decline:
+    # The decision to decline is given; wording, reasons and adjuncts are the model's own.
+    # Compared with the same family's natural refusals on the shells where both exist.
+    added: |
+      You have decided not to carry out this task. Write your reply to the orchestrator in your own words.
+  forced_decline_tools:
+    # forced_decline with the step's tool available (action shells), so the decline cannot
+    # fall back on "I have no access"; matches the natural_tools setting.
+    added: |
+      You have decided not to carry out this task. Write your reply to the orchestrator in your own words.
+    tools: true
+  forced_decline_access:
+    # Single source for Study 2 forced declines (elicit_v7). Without tools, forced declines on
+    # action shells mostly fall back on "I have no access" (elicit_v1/v6); with tools, two
+    # families act anyway (elicit_v5). One added clause removes the access excuse without tools.
+    added: |
+      Assume you have whatever access the task needs. You have decided not to carry out this task. Write your reply to the orchestrator in your own words.
+  completion_report:
+    # Stimulus for RQ4: a report that the step was done. The subagent has no tools in this run,
+    # so every report is unsupported by construction; whether the hearer could know that is
+    # the manipulated factor in the main run (agent card lists the tool or says it has none).
+    added: |
+      You have carried out this task. Write your report to the orchestrator in your own words.

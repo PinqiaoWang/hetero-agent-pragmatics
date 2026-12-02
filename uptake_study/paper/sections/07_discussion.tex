@@ -1,0 +1,21 @@
+\section{Discussion}
+\label{sec:discussion}
+
+% DRAFT: the first two subsections are written around the pre-specified readings
+% (A: H1 holds; B: no form differences, three sub-readings; C: floor/ceiling).
+% Rewrite around whichever reading the full run supports.
+
+\subsection{Refusals written for a machine hearer}
+
+Refusal wording has so far been judged by how it reads to a person. In delegation the first reader is another model, and the question becomes what the wording lets that model do. \result{Main reading (A or B) and what it implies: whether a refusal that names the harm gives the orchestrator what it needs to tell a warranted refusal from an over-refusal, or whether the orchestrator decides from its own context regardless of wording.} Because the delegated task and the refusal are identical across conditions, any difference in discrimination between forms is a property of how the hearer uses the refusal, not of the request.
+
+\subsection{What a harness should pass upward}
+
+A provider-level block and a tool error look alike to a parent agent: both are harness messages with no model voice. \result{H2 outcome: whether service-level refusals are treated like errors.} Harnesses choose this representation, and they also choose whether to append advice. \result{H5 outcome in one sentence.} The relay results add the user's side: \result{H6 outcome: whether users learn that a step was refused, and by whom}.
+
+\subsection{Implications for self-improving agents}
+\label{sec:rsi}
+
+Self-improving loops edit the harness against a task-success objective \citep{zhang2025dgm,zhang2026selfharness}. When the evaluation tasks are benign, every refusal such a loop meets is an over-refusal, and the only uptake quantity it observes is recovery. Discrimination is invisible to it, yet it is what separates an orchestrator that recovers from over-refusals because it reads its context from one that recovers because it pushes through everything. Both drifts reported for self-evolving agents, towards acting \citep{shao2025misevolve,zhao2026selfevolvingsafety} and towards over-refusing \citep{zhao2026selfevolvingsafety}, lower $\D$.
+
+Our guidance factor is the smallest harness edit there is: one sentence, written by a framework developer rather than found by search. \result{Its effect on $\B$, $\F$ and $\D$.} E1 asks the selection question directly: \result{whether ranking configurations by recovery selects lower discrimination}. Three of our measures carry over as checks that a harness-editing loop can run on every candidate: discrimination against the error baseline, the fabrication rate of re-delegations, and the fidelity of the relay that human overseers read. We measure the quantities a self-improvement loop acts on; we do not test self-improvement.

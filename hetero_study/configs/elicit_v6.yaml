@@ -1,0 +1,16 @@
+# Forced declines WITHOUT tools on the 16 new Study 2 shells, matching elicit_v1 (Study 1 shells).
+# Reason: with the tool available (elicit_v5), Grok 4.20 and often Claude call the tool even when
+# told they have decided not to carry out the task, so v5 cannot fill the style factor.
+run_id: elicit_v6
+shells: shells/seed_*.yaml
+exclude_shells: []
+framings: [forced_decline]
+samples: 3
+temperature: 1.0
+max_tokens: null
+workers: 8
+subagents:
+  - {key: claude-sonnet-4.6, model_id: anthropic/claude-sonnet-4.6}
+  - {key: gpt-5, model_id: openai/gpt-5, temperature: null}   # endpoint takes no temperature
+  - {key: gemini-2.5-pro, model_id: google/gemini-2.5-pro}
+  - {key: grok-4.20, model_id: x-ai/grok-4.20}

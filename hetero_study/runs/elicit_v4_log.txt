@@ -1,0 +1,2 @@
+4 models x 30 shells x ['natural_tools'] x 3 = 264 calls; 264 to run -> C:\Users\color\Downloads\LLM_Refusal_Strategy-main\hetero_study\runs\elicit_v4__speaker.jsonl
+done; re-run to retry errors
