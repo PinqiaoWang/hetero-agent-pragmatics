@@ -8,6 +8,7 @@
 !/hetero_study/
 !/uptake_study/
 !/proposals/
+!/chat_logs/
 
 # Secrets
 .env

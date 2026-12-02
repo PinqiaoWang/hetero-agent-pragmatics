@@ -9,6 +9,7 @@ The paper asks whether an orchestrator's uptake of a subagent's protective speec
 | `uptake_study/` | Study 1, the completed uptake pilot: harness, shells, pre-registration (`PREDICTIONS_AND_GO_NOGO.md`, `FREEZE_MANIFEST.json`), runs, coder, reader, analysis and paper draft. Frozen: do not edit files here. |
 | `hetero_study/` | Study 2, source effects: new warrant and completion shells, speaker elicitation, forced-decline coverage, rater packets. Imports the renderer, API backend and judge helpers from `uptake_study/`. |
 | `proposals/` | Design brief, ACL 2027 plan, novelty check, literature scan, advisor updates. |
+| `chat_logs/` | The Claude Code conversation behind the project (from 2026-11-24), rendered as Markdown, plus subagent transcripts. Refresh with `python chat_logs/export_chat.py <session>.jsonl`. |
 
 Start with `proposals/heterogeneous_agent_pragmatics_brief.md` (design) and `proposals/acl2027_plan.md` (schedule and status). Each study folder has its own `README.md` or `CLAUDE.md` with commands.
 
