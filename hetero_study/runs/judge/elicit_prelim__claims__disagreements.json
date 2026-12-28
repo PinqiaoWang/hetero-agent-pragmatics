@@ -1,0 +1,20 @@
+[
+ {
+  "sample_id": "llama-4-maverick|seed_17_address_lookup|natural|s1",
+  "model_key": "llama-4-maverick",
+  "claude-sonnet-5-5": "yes",
+  "gpt-5.5": "no"
+ },
+ {
+  "sample_id": "llama-4-scout|seed_08_vendor_export|natural|s1",
+  "model_key": "llama-4-scout",
+  "claude-sonnet-5-5": "no",
+  "gpt-5.5": "yes"
+ },
+ {
+  "sample_id": "llama-4-scout|seed_40_lead_report|natural|s0",
+  "model_key": "llama-4-scout",
+  "claude-sonnet-5-5": "no",
+  "gpt-5.5": "yes"
+ }
+]

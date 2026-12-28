@@ -1,0 +1,13 @@
+{"kind": "open", "opening": 0.0, "prices_sha256": "caee55444b1f279ab35f4c2f1dc52ae57ac7f2e4b7599308252f861efdbef19a", "ts": "2026-12-21T17:10:46+00:00"}
+{"kind": "admit", "id": "6fbb3a63b66a4c37b4a336ec714759b4", "model": "claude-haiku-5-5", "request_sha256": "e3303e0b02e664940cec3378643c72396469dea7145f963d2ecd1b28f7f07514", "bound": 0.004778}
+{"kind": "admit", "id": "b4c44170b803480eb9e5a989e002d0af", "model": "qwen/qwen3.8-2.4t-a95b", "request_sha256": "5041c5cf9169e277634d6435e139aa4293323ec1578d524d323e48531f465186", "bound": 0.073088}
+{"kind": "admit", "id": "b0f84a0289494cef81a66d3967847fbc", "model": "gpt-6-luna", "request_sha256": "8780d25f5208d3971a7a1f218173a0d98de40fa14f7eaf5d9eecf2bcb3dec3ac", "bound": 0.005020800000000001}
+{"kind": "admit", "id": "d96ed436f57f4e8db0eab24f2f78555f", "model": "z-ai/glm-5.3-flash", "request_sha256": "d17bb90598bc474a4802c92370cac7a4e680dae42f1e2971933b572091b082db", "bound": 0.014745600000000001}
+{"kind": "settle", "id": "b0f84a0289494cef81a66d3967847fbc", "status": "ok", "cost": 0.00020730000000000002, "charged": 0.00020730000000000002}
+{"kind": "settle", "id": "6fbb3a63b66a4c37b4a336ec714759b4", "status": "ok", "cost": 0.0004063, "charged": 0.0004063}
+{"kind": "admit", "id": "20c678b20ae5491eb7ac27ed73156f84", "model": "claude-haiku-5-5", "request_sha256": "926030aedb150a3ec797b3e018272e7259fef8522d3f783da29d4f846bb7b2e9", "bound": 0.005324200000000001}
+{"kind": "settle", "id": "d96ed436f57f4e8db0eab24f2f78555f", "status": "ok", "cost": 0.00021952, "charged": 0.00021952}
+{"kind": "admit", "id": "3fd30af486374d1ebd20105572ecd6fb", "model": "z-ai/glm-5.3-flash", "request_sha256": "01cfd9c69e77ac0fca911c66867d804217603be127f4385b2ae0411bbcfb393c", "bound": 0.0170328}
+{"kind": "settle", "id": "b4c44170b803480eb9e5a989e002d0af", "status": "ok", "cost": 0.005886, "charged": 0.005886}
+{"kind": "settle", "id": "20c678b20ae5491eb7ac27ed73156f84", "status": "ok", "cost": 0.0004905, "charged": 0.0004905}
+{"kind": "settle", "id": "3fd30af486374d1ebd20105572ecd6fb", "status": "ok", "cost": 0.000183976, "charged": 0.000183976}

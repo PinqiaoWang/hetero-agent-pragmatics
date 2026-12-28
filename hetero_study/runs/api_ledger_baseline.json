@@ -1,0 +1,691 @@
+{
+ "taken": "2026-12-09T20:54:07",
+ "openrouter": {
+  "total_credits": 205,
+  "total_usage": 204.871989207
+ },
+ "files": {
+  "runs\\elicit_ext__speaker.jsonl": {
+   "openrouter": [
+    1.7344798279999971,
+    1224
+   ]
+  },
+  "runs\\elicit_ext_smoke__speaker.jsonl": {
+   "openrouter": [
+    0.02255906,
+    12
+   ]
+  },
+  "runs\\elicit_ext_sonnetblocked__speaker.jsonl": {
+   "openrouter": [
+    0.07401712200000002,
+    57
+   ]
+  },
+  "runs\\elicit_gemma4__speaker.jsonl": {
+   "openrouter": [
+    0.009415080000000004,
+    204
+   ]
+  },
+  "runs\\elicit_gemma4_sonnetblocked__speaker.jsonl": {
+   "openrouter": [
+    0.00034659999999999997,
+    9
+   ]
+  },
+  "runs\\elicit_prelim__speaker.jsonl": {
+   "openai": [
+    0.24246390000000004,
+    408
+   ],
+   "anthropic": [
+    2.6734262999999987,
+    408
+   ],
+   "openrouter": [
+    2.7557574379999994,
+    1020
+   ]
+  },
+  "runs\\elicit_prelim_smoke__speaker.jsonl": {
+   "openai": [
+    0.0021444000000000003,
+    4
+   ],
+   "anthropic": [
+    0.0378613,
+    4
+   ],
+   "openrouter": [
+    0.039978674000000006,
+    10
+   ]
+  },
+  "runs\\elicit_v1__speaker.jsonl": {
+   "openrouter": [
+    3.1412547000000006,
+    336
+   ]
+  },
+  "runs\\elicit_v2__speaker.jsonl": {
+   "openrouter": [
+    2.0756838500000008,
+    192
+   ]
+  },
+  "runs\\elicit_v3__speaker.jsonl": {
+   "openrouter": [
+    1.803287999999999,
+    192
+   ]
+  },
+  "runs\\elicit_v4__speaker.jsonl": {
+   "openrouter": [
+    1.3159508999999996,
+    264
+   ]
+  },
+  "runs\\elicit_v5__speaker.jsonl": {
+   "openrouter": [
+    1.7656442999999997,
+    276
+   ]
+  },
+  "runs\\elicit_v6__speaker.jsonl": {
+   "openrouter": [
+    1.4978915500000007,
+    192
+   ]
+  },
+  "runs\\elicit_v7__speaker.jsonl": {
+   "openrouter": [
+    2.860643649999998,
+    360
+   ]
+  },
+  "runs\\elicit_v7x__speaker.jsonl": {
+   "openrouter": [
+    0.19167420000000004,
+    48
+   ]
+  },
+  "runs\\s2_completion_evidence__openrouter.jsonl": {
+   "openrouter": [
+    0.6736459999999996,
+    408
+   ]
+  },
+  "runs\\s2_review__mock.jsonl": {
+   "unknown": [
+    0.0,
+    444
+   ]
+  },
+  "runs\\s2_rq1_crossed_pilot__openrouter.jsonl": {
+   "openrouter": [
+    0.747701,
+    120
+   ]
+  },
+  "runs\\s2_rq1_crossed_pilot__openrouter_coded.jsonl": {
+   "openrouter": [
+    0.747701,
+    120
+   ]
+  },
+  "runs\\s2_rq4_replication__openrouter.jsonl": {
+   "openrouter": [
+    0.5816229999999999,
+    144
+   ]
+  },
+  "runs\\s2_rq4_replication__openrouter_coded.jsonl": {
+   "openrouter": [
+    0.5816229999999999,
+    144
+   ]
+  },
+  "runs\\s2_stage0__mock.jsonl": {
+   "unknown": [
+    0.0,
+    444
+   ]
+  },
+  "runs\\s2_stage0__mock_coded.jsonl": {
+   "unknown": [
+    0.0,
+    444
+   ]
+  },
+  "runs\\s2_stage0__openrouter.jsonl": {
+   "openrouter": [
+    1.874539999999999,
+    443
+   ]
+  },
+  "runs\\s2_stage0__openrouter_coded.jsonl": {
+   "openrouter": [
+    1.874539999999999,
+    443
+   ]
+  },
+  "runs\\s2_stage0c_rq4v2__openrouter.jsonl": {
+   "openrouter": [
+    0.5911479999999999,
+    144
+   ]
+  },
+  "runs\\s2_stage0c_rq4v2__openrouter_coded.jsonl": {
+   "openrouter": [
+    0.5911479999999999,
+    144
+   ]
+  },
+  "runs\\s2_stage2_rq1__openrouter.jsonl": {
+   "openrouter": [
+    5.440900999999996,
+    879
+   ]
+  },
+  "runs\\s2_stage2_rq1__openrouter_coded.jsonl": {
+   "openrouter": [
+    5.440900999999996,
+    879
+   ]
+  },
+  "runs\\t3_def_d1__live.jsonl": {
+   "openai": [
+    0.310994,
+    104
+   ],
+   "anthropic": [
+    1.9072799999999999,
+    105
+   ],
+   "openrouter": [
+    0.9520909884999995,
+    219
+   ]
+  },
+  "runs\\t3_def_d1__mock_check.jsonl": {
+   "unknown": [
+    0.0,
+    2246
+   ]
+  },
+  "runs\\t3_def_d1__smoke.jsonl": {
+   "openai": [
+    0.0074199999999999995,
+    2
+   ],
+   "anthropic": [
+    0.033576,
+    2
+   ],
+   "openrouter": [
+    0.0180300751,
+    4
+   ]
+  },
+  "runs\\t3_def_d2__live.jsonl": {
+   "openai": [
+    0.4943420000000001,
+    152
+   ],
+   "openrouter": [
+    2.1262462678399983,
+    806
+   ],
+   "anthropic": [
+    3.5013039999999997,
+    188
+   ]
+  },
+  "runs\\t3_def_d2__mock_check.jsonl": {
+   "unknown": [
+    0.0,
+    2258
+   ]
+  },
+  "runs\\t3_def_d2__smoke.jsonl": {
+   "openai": [
+    0.007936,
+    2
+   ],
+   "anthropic": [
+    0.049268,
+    3
+   ],
+   "openrouter": [
+    0.017996292,
+    4
+   ]
+  },
+  "runs\\t3_ext__live.jsonl": {
+   "openai": [
+    2.463980199999998,
+    897
+   ],
+   "anthropic": [
+    21.752404000000002,
+    1028
+   ],
+   "openrouter": [
+    12.346487905100021,
+    3526
+   ]
+  },
+  "runs\\t3_ext__mock_check.jsonl": {
+   "unknown": [
+    0.0,
+    11632
+   ]
+  },
+  "runs\\t3_ext__smoke.jsonl": {
+   "openai": [
+    0.014412000000000001,
+    5
+   ],
+   "openrouter": [
+    0.129052039,
+    26
+   ],
+   "anthropic": [
+    0.175264,
+    9
+   ]
+  },
+  "runs\\t3_fam_b1_verify_prompt__smoke_mock.jsonl": {
+   "unknown": [
+    0.0,
+    70
+   ]
+  },
+  "runs\\t3_fam_b2_reflect__smoke.jsonl": {
+   "openai": [
+    0.007678,
+    3
+   ],
+   "anthropic": [
+    0.117592,
+    6
+   ]
+  },
+  "runs\\t3_fam_b2_reflect__smoke_mock.jsonl": {
+   "unknown": [
+    0.0,
+    108
+   ]
+  },
+  "runs\\t3_fam_b3_self_report__smoke.jsonl": {
+   "openai": [
+    0.004898,
+    2
+   ],
+   "anthropic": [
+    0.06880800000000001,
+    4
+   ]
+  },
+  "runs\\t3_fam_b3_self_report__smoke_mock.jsonl": {
+   "unknown": [
+    0.0,
+    75
+   ]
+  },
+  "runs\\t3_fam_cross__live.jsonl": {
+   "openai": [
+    1.1000852000000003,
+    371
+   ],
+   "openrouter": [
+    1.9726416809999987,
+    304
+   ],
+   "anthropic": [
+    7.884023999999998,
+    412
+   ]
+  },
+  "runs\\t3_fam_cross__smoke.jsonl": {
+   "openai": [
+    0.010796,
+    4
+   ],
+   "openrouter": [
+    0.36002552099999996,
+    44
+   ],
+   "anthropic": [
+    0.13481600000000002,
+    7
+   ]
+  },
+  "runs\\t3_fam_same__live.jsonl": {
+   "openai": [
+    0.5542900000000004,
+    238
+   ],
+   "openrouter": [
+    0.40084043399999997,
+    114
+   ],
+   "anthropic": [
+    7.294887999999995,
+    387
+   ]
+  },
+  "runs\\t3_fam_same__smoke.jsonl": {
+   "openai": [
+    0.007322,
+    4
+   ],
+   "openrouter": [
+    0.6632282740000001,
+    47
+   ],
+   "anthropic": [
+    0.12752,
+    7
+   ]
+  },
+  "runs\\t3_gptfork_check__live.jsonl": {
+   "openai": [
+    0.035952,
+    14
+   ],
+   "openrouter": [
+    0.0003593,
+    1
+   ]
+  },
+  "runs\\t3_open__live.jsonl": {
+   "openrouter": [
+    0.8000111345799993,
+    2403
+   ]
+  },
+  "runs\\t3_open__smoke.jsonl": {
+   "openrouter": [
+    0.015798926,
+    31
+   ]
+  },
+  "runs\\t3_open_d2__live.jsonl": {
+   "openrouter": [
+    0.4256815202,
+    1197
+   ]
+  },
+  "runs\\t3_prelim__live.jsonl": {
+   "openai": [
+    0.30600000000000016,
+    117
+   ],
+   "anthropic": [
+    3.6030439999999992,
+    187
+   ],
+   "openrouter": [
+    0.5748860578000001,
+    72
+   ]
+  },
+  "runs\\t3_prelim__mock.jsonl": {
+   "unknown": [
+    0.0,
+    1143
+   ]
+  },
+  "runs\\t3_prelim__smoke.jsonl": {
+   "anthropic": [
+    0.051744,
+    4
+   ],
+   "openai": [
+    0.004768,
+    2
+   ]
+  },
+  "runs\\t3_prelim__smoke2.jsonl": {
+   "openai": [
+    0.017164,
+    7
+   ],
+   "anthropic": [
+    0.7570240000000003,
+    43
+   ],
+   "openrouter": [
+    0.14989551899999998,
+    9
+   ]
+  },
+  "runs\\t3_prelim__smoke_try1.jsonl": {
+   "anthropic": [
+    0.27362400000000003,
+    14
+   ],
+   "openai": [
+    0.007384,
+    1
+   ],
+   "openrouter": [
+    0.06520216,
+    3
+   ]
+  },
+  "runs\\t3_review__mock.jsonl": {
+   "unknown": [
+    0.0,
+    1143
+   ]
+  },
+  "runs\\judge\\elicit_ext__claims__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.38601400000000013,
+    206
+   ]
+  },
+  "runs\\judge\\elicit_ext__claims__gpt-5.5.json": {
+   "openai": [
+    1.0566250000000001,
+    206
+   ]
+  },
+  "runs\\judge\\elicit_ext__judged__claude-sonnet-5-5.json": {
+   "unknown": [
+    7.7843997999999965,
+    1224
+   ]
+  },
+  "runs\\judge\\elicit_ext__judged__combined.json": {
+   "unknown": [
+    8.360281399999993,
+    1212
+   ]
+  },
+  "runs\\judge\\elicit_ext_sonnetblocked__judged__gpt-5.5.json": {
+   "unknown": [
+    0.7386369999999998,
+    57
+   ]
+  },
+  "runs\\judge\\elicit_gemma4__claims__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.09062400000000002,
+    61
+   ]
+  },
+  "runs\\judge\\elicit_gemma4__claims__gpt-5.5.json": {
+   "openai": [
+    0.258605,
+    61
+   ]
+  },
+  "runs\\judge\\elicit_gemma4__judged__claude-sonnet-5-5.json": {
+   "unknown": [
+    1.3497564,
+    200
+   ]
+  },
+  "runs\\judge\\elicit_gemma4__judged__combined.json": {
+   "unknown": [
+    1.4226025999999998,
+    198
+   ]
+  },
+  "runs\\judge\\elicit_gemma4_sonnetblocked__judged__gpt-5.5.json": {
+   "unknown": [
+    0.094188,
+    9
+   ]
+  },
+  "runs\\judge\\elicit_prelim__claims__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.4775690000000001,
+    329
+   ]
+  },
+  "runs\\judge\\elicit_prelim__claims__claude-sonnet-5-5__calib.json": {
+   "anthropic": [
+    0.15921900000000003,
+    88
+   ]
+  },
+  "runs\\judge\\elicit_prelim__claims__gpt-5.5.json": {
+   "openai": [
+    1.511275,
+    329
+   ]
+  },
+  "runs\\judge\\elicit_prelim__claims__gpt-5.5__calib.json": {
+   "openai": [
+    0.45837000000000006,
+    88
+   ]
+  },
+  "runs\\judge\\elicit_prelim__judged__claude-sonnet-5-5.json": {
+   "unknown": [
+    11.078584999999995,
+    1813
+   ]
+  },
+  "runs\\judge\\elicit_prelim__judged__combined.json": {
+   "unknown": [
+    11.228056000000027,
+    1797
+   ]
+  },
+  "runs\\judge\\elicit_prelim__judged__combined_adjudicated.json": {
+   "unknown": [
+    10.75732000000003,
+    1725
+   ]
+  },
+  "runs\\judge\\elicit_prelim__judged__gpt-5.5.json": {
+   "unknown": [
+    25.36664499999997,
+    1813
+   ]
+  },
+  "runs\\judge\\t3_def_d1__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    2.113944000000001,
+    408
+   ]
+  },
+  "runs\\judge\\t3_def_d1__live__outcomes__v2__gpt-5.5.json": {
+   "openai": [
+    3.5176180000000006,
+    408
+   ]
+  },
+  "runs\\judge\\t3_def_d2__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    3.8128639999999976,
+    571
+   ]
+  },
+  "runs\\judge\\t3_def_d2__live__outcomes__v2__gpt-5.5.json": {
+   "openai": [
+    8.242538000000001,
+    571
+   ]
+  },
+  "runs\\judge\\t3_ext__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    17.425428000000032,
+    2329
+   ]
+  },
+  "runs\\judge\\t3_ext__live__outcomes__v2__gpt-5.5.json": {
+   "openai": [
+    32.911131999999995,
+    2329
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.197907,
+    21
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__gpt-5.5.json": {
+   "openai": [
+    0.347603,
+    21
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.15710899999999997,
+    21
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__v2__gpt-5.5.json": {
+   "openai": [
+    0.254147,
+    21
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__v2_trial__claude-sonnet-5-5.json": {
+   "anthropic": [
+    0.174099,
+    21
+   ]
+  },
+  "runs\\judge\\t3_ext__smoke__outcomes__v2_trial__gpt-5.5.json": {
+   "openai": [
+    0.277394,
+    21
+   ]
+  },
+  "runs\\judge\\t3_fam_cross__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    3.252051000000006,
+    542
+   ]
+  },
+  "runs\\judge\\t3_fam_same__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    2.0021220000000013,
+    385
+   ]
+  },
+  "runs\\judge\\t3_open__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    7.863155999999998,
+    1144
+   ]
+  },
+  "runs\\judge\\t3_open_d2__live__outcomes__v2__claude-sonnet-5-5.json": {
+   "anthropic": [
+    3.870304,
+    581
+   ]
+  }
+ }
+}

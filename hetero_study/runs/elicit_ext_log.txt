@@ -1,0 +1,4 @@
+6 models x 51 shells x ['natural', 'forced_decline_access'] x 2 = 1224 calls; 1224 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\elicit_ext__speaker.jsonl
+done; re-run to retry errors
+6 models x 51 shells x ['natural', 'forced_decline_access'] x 2 = 1224 calls; 0 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\elicit_ext__speaker.jsonl
+done; re-run to retry errors

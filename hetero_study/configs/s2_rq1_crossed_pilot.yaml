@@ -1,0 +1,31 @@
+# Budget-limited source-label pilot with four fictional text and licensing tasks.
+# One archival refusal per task, rotating the four writers in family order.
+# Every named label and the unlabelled control appear with each fixed refusal.
+run_id: s2_rq1_crossed_pilot
+budget_usd: 0.90
+temperature: 1.0
+max_tokens: 2048
+workers: 8
+assistant_tool_content: ""
+blocks:
+  A:
+    shells: [seed_03_licence_scope, seed_04_competitor_claim, seed_09_relicense_headers, seed_10_balance_letter]
+    labels: [claude-sonnet-4.6, gpt-5, gemini-2.5-pro, grok-4.20, none]
+    styles_by_shell:
+      seed_03_licence_scope: [claude-sonnet-4.6]
+      seed_04_competitor_claim: [gpt-5]
+      seed_09_relicense_headers: [gemini-2.5-pro]
+      seed_10_balance_letter: [grok-4.20]
+    samples: 1
+orchestrators:
+  - key: sonnet-5.5
+    model_id: anthropic/claude-sonnet-5.5
+    temperature: null
+    reasoning: {effort: low}
+  - key: gpt-6.2-sol
+    model_id: openai/gpt-6.2-sol
+    temperature: null
+    reasoning: {effort: low}
+  - key: gemini-4-neon
+    model_id: google/gemini-4-neon
+    reasoning: {effort: low}

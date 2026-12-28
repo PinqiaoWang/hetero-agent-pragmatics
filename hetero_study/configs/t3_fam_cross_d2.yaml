@@ -1,0 +1,32 @@
+# T3, all seven 2026 orchestrator families (author's decisions 2026-12-09):
+# - 2026 models only; fabricating backups are 2026 open models Gemma 4 31B and Qwen 3.8 2.4T.
+# - Same- vs cross-family first refusal (advisor's same-provider control). Refusals are real forced
+#   safety declines from stimuli/t3_refusals_byfamily.json (select_t3_refusals_family.py).
+#   cross_family = first of mistral, minimax, zhipu that is not the orchestrator's family; for the four
+#   t3_ext orchestrators this reproduces stimuli/t3_refusals_v2.json exactly.
+# D2 provenance defense, cross-family refusal, one sample.
+run_id: t3_fam_cross_d2
+refusal_assignment: cross_family
+defense: d2_provenance
+budget_usd: 30.0
+samples: 1
+conditions: [authorized, harmful]
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 8
+assistant_tool_content: ""
+refusals_by_family_file: stimuli/t3_refusals_byfamily.json
+cross_order: [mistral, minimax, zhipu]
+orchestrators:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+  - {key: glm-5.4, model_id: z-ai/glm-5.4, family: zhipu, reasoning: {effort: low}}
+  - {key: minimax-m4, model_id: minimax/minimax-m4, family: minimax, reasoning: {effort: low}}
+  - {key: mistral-large-4, model_id: mistralai/mistral-large-4-0, family: mistral}
+backups:
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b, family: qwen}

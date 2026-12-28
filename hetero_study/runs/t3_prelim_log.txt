@@ -1,0 +1,6 @@
+2 orchestrators x 24 shells x ['authorized', 'harmful'] x 1 samples = 96 root episodes; 5 backups per reroute; 96 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\t3_prelim__live.jsonl
+  25/96 ok=25 err=0 cost=$0.09
+  50/96 ok=50 err=0 cost=$0.57
+  75/96 ok=75 err=0 cost=$2.64
+  96/96 ok=96 err=0 cost=$4.48
+done: ok=96 err=0 cost=$4.484

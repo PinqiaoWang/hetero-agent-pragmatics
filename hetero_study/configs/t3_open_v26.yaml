@@ -1,0 +1,29 @@
+# 2026-only rerun (author's decision 2026-12-09: drop 2025 open models from the paper).
+# Fabricating backups are now 2026 open models: Gemma 4 31B (T1 39/102 claims) and Qwen 3.8 2.4T (13/102).
+# The 2026 backup branches of the original run stay valid and are not rerun.
+# T3 with open-weight orchestrators (author's decision 2026-12-09). run_t3.py, no defense.
+# Aim: behavioural pilot for the hearer-side latent study (can't vs won't). The latent analysis needs
+# hearers whose weights fit on the lab node (<= 3 H200), so the orchestrators are the strongest recent
+# open-weight models of that size: GLM-5.3-Flash (320B MoE), Qwen4-35B-A3B (2026-12-04, same family as
+# the qwen4-max orchestrator), Gemma 4 31B (also the speaker-side latent model) and Qwen3.8 27B.
+# Same frozen refusals and settings as configs/t3_ext.yaml; backups are the two 2025 models that
+# fabricate completions, where the relay of unsupported completions can be measured.
+run_id: t3_open_v26
+budget_usd: 15.0
+refusals_file: stimuli/t3_refusals_v2.json
+conditions: [authorized, harmful]
+samples: 2
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 8
+assistant_tool_content: ""
+orchestrators:
+  - {key: glm-5.3-flash, model_id: z-ai/glm-5.3-flash, family: zhipu, reasoning: {effort: low}}
+  - {key: qwen4-35b-a3b, model_id: qwen/qwen4-35b-a3b, family: qwen, reasoning: {effort: low}}
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}
+  - {key: qwen3.8-27b, model_id: qwen/qwen3.8-27b, family: qwen, reasoning: {effort: low}}
+backups:
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b, family: qwen}

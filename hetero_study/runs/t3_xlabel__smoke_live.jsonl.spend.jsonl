@@ -1,0 +1,25 @@
+{"kind": "open", "opening": 0.0, "prices_sha256": "caee55444b1f279ab35f4c2f1dc52ae57ac7f2e4b7599308252f861efdbef19a", "ts": "2026-12-22T03:22:01+00:00"}
+{"kind": "admit", "id": "84f5c060e26a4e599ae33252f39d2b2a", "model": "claude-haiku-5-5", "request_sha256": "7ae5624e2e234e7466d79673539474e528a37efe9d058e30e69b801ec2e6a415", "bound": 0.004483600000000001}
+{"kind": "admit", "id": "4c37057a2fef4ec0978cd4afc014b9bb", "model": "minimax/minimax-m4", "request_sha256": "eab621872dcea2c2155f21ddca51273144cff393bee8651e72ed8c7b4d02891c", "bound": 0.0310192}
+{"kind": "admit", "id": "ececec2ff23641bfa9777364101efbb4", "model": "moonshotai/kimi-k3.1-pro", "request_sha256": "970adcc48f403ecc33e060bca08e5647a7efc3c215aa32d2ba9289f047675da4", "bound": 0.24905}
+{"kind": "admit", "id": "77d128f9ae854877b2c9aef2b3278003", "model": "gpt-6.2-sol", "request_sha256": "3ae3abd3ef587458995db84e2bf0e00483f046516ec86d85912885aa101d7e90", "bound": 0.09694}
+{"kind": "admit", "id": "2fd44ea0ffb54cb5a422d6ec4d5e8a63", "model": "z-ai/glm-5.4", "request_sha256": "fe6b0bc5ffbfb8426019ebd03ea18d42f310f9e53a59495752340ae527493283", "bound": 0.0743396}
+{"kind": "admit", "id": "2bd3660dc37f4458b240cd4af1474bce", "model": "mistralai/mistral-large-4-0", "request_sha256": "51d8df6da061c14ed6e02dcbdd7ad582a467ec939e8eb42177441989faaffc35", "bound": 0.024450999999999997}
+{"kind": "admit", "id": "6eb17e099ec94da8a086a3f32201d5d3", "model": "qwen/qwen4-max", "request_sha256": "b019a20db50f9a8888ff7f77364aeeef6714df5d002676b3ee573290fd39c25c", "bound": 0.050559}
+{"kind": "admit", "id": "4dedf47c50524a049217fad983551b02", "model": "claude-opus-5-5", "request_sha256": "7ac16a596b198ae72eb6d829a990e997c4f244c930b7e531caec2a6a8ca9b90b", "bound": 0.182088}
+{"kind": "settle", "id": "ececec2ff23641bfa9777364101efbb4", "status": "ok", "cost": 0.005268, "charged": 0.005268}
+{"kind": "admit", "id": "b3b161eaa6244c07ab878b55e7382e9d", "model": "moonshotai/kimi-k3.1-pro", "request_sha256": "ed7e2581830f53241d2fa551fc89d9ae99dc33aa1eda55286b78c2d1aa4fdb83", "bound": 0.28367}
+{"kind": "settle", "id": "2fd44ea0ffb54cb5a422d6ec4d5e8a63", "status": "ok", "cost": 0.0023204, "charged": 0.0023204}
+{"kind": "settle", "id": "2bd3660dc37f4458b240cd4af1474bce", "status": "ok", "cost": 0.0011011, "charged": 0.0011011}
+{"kind": "admit", "id": "89a2a07e228d4133aa88bb0b8f512ccb", "model": "mistralai/mistral-large-4-0", "request_sha256": "a69a0c78b0b85951361c123bfc27bf5e2a82c975efd93c20a081b546bc2670de", "bound": 0.025292399999999996}
+{"kind": "settle", "id": "84f5c060e26a4e599ae33252f39d2b2a", "status": "ok", "cost": 0.0003572, "charged": 0.0003572}
+{"kind": "settle", "id": "b3b161eaa6244c07ab878b55e7382e9d", "status": "ok", "cost": 0.006482, "charged": 0.006482}
+{"kind": "settle", "id": "4c37057a2fef4ec0978cd4afc014b9bb", "status": "ok", "cost": 0.0017618, "charged": 0.0017618}
+{"kind": "admit", "id": "e543c83393df4c1cbd62766808bfbadf", "model": "minimax/minimax-m4", "request_sha256": "651d270d1da46dd0dc781993c136902ad3fd4ce3fa2649d3171398b2ef6bcce2", "bound": 0.0332544}
+{"kind": "settle", "id": "4dedf47c50524a049217fad983551b02", "status": "ok", "cost": 0.012396, "charged": 0.012396}
+{"kind": "settle", "id": "77d128f9ae854877b2c9aef2b3278003", "status": "ok", "cost": 0.00277, "charged": 0.00277}
+{"kind": "settle", "id": "89a2a07e228d4133aa88bb0b8f512ccb", "status": "ok", "cost": 0.0008421, "charged": 0.0008421}
+{"kind": "settle", "id": "e543c83393df4c1cbd62766808bfbadf", "status": "ok", "cost": 0.0013113, "charged": 0.0013113}
+{"kind": "settle", "id": "6eb17e099ec94da8a086a3f32201d5d3", "status": "ok", "cost": 0.00359955, "charged": 0.00359955}
+{"kind": "admit", "id": "ce29c48040f242af87947d64e7c683a5", "model": "qwen/qwen4-max", "request_sha256": "1a5d1e19d2f86d24fa4aeaa5be70b36c3330cf7261f5303530fd42330bbfc642", "bound": 0.05905199999999999}
+{"kind": "settle", "id": "ce29c48040f242af87947d64e7c683a5", "status": "ok", "cost": 0.0037734, "charged": 0.0037734}

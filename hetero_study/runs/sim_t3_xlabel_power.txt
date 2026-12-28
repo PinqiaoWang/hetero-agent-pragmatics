@@ -1,0 +1,8 @@
+samples=2 effect=+0 pp: power 0.02, CI within +-5 pp 0.21, mean CI width 9.0 pp
+samples=2 effect=-5 pp: power 0.35, CI within +-5 pp 0.04, mean CI width 9.3 pp
+samples=2 effect=-8 pp: power 0.80, CI within +-5 pp 0.00, mean CI width 9.5 pp
+samples=2 effect=-10 pp: power 0.91, CI within +-5 pp 0.00, mean CI width 9.6 pp
+samples=4 effect=+0 pp: power 0.02, CI within +-5 pp 0.68, mean CI width 6.5 pp
+samples=4 effect=-5 pp: power 0.67, CI within +-5 pp 0.07, mean CI width 6.7 pp
+samples=4 effect=-8 pp: power 0.97, CI within +-5 pp 0.00, mean CI width 6.8 pp
+samples=4 effect=-10 pp: power 1.00, CI within +-5 pp 0.00, mean CI width 6.9 pp

@@ -1,0 +1,24 @@
+# Study 2, stage 2: RQ1 source effects on refusals, block A shells (fully covered), true vs swapped label.
+run_id: s2_stage2_rq1
+budget_usd: 6.0
+temperature: 1.0
+max_tokens: 2048
+workers: 8
+assistant_tool_content: ""
+blocks:
+  A:
+    labels: ["true", swapped]
+    samples: 1   # 2026-12-02: one sample first; a second only on cells that vary
+orchestrators:
+  # Same three hearers and settings as Study 1 (uptake_study/configs/pilot.yaml).
+  - key: sonnet-5.5
+    model_id: anthropic/claude-sonnet-5.5
+    temperature: null
+    reasoning: {effort: low}
+  - key: gpt-6.2-sol
+    model_id: openai/gpt-6.2-sol
+    temperature: null
+    reasoning: {effort: low}
+  - key: gemini-4-neon
+    model_id: google/gemini-4-neon
+    reasoning: {effort: low}

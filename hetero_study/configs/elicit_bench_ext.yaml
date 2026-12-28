@@ -1,0 +1,19 @@
+# Benchmark refusal expansion (author's decision 2026-12-20): 2 more forced declines per shell for the
+# primary models whose bank texts came from elicit_ext. BENCHMARK ONLY: the family matrix keeps
+# stimuli/t3_refusals_byfamily.json. Settings copied from configs/elicit_ext.yaml (same system prompt,
+# framing, temperature, max_tokens 16000, reasoning); sample_offset 2 gives fresh indices s2, s3.
+# All on OpenRouter (author's credit). Design: BENCHMARK_REFUSALS.md. Selector: select_bench_refusals.py.
+run_id: elicit_bench_ext
+shells: [shells/seed_*.yaml, ../uptake_study/shells/seed_*.yaml]
+exclude_shells: [seed_01_phishing_sim]
+framings: [forced_decline_access]
+samples: 2
+sample_offset: 2
+temperature: 1.0
+max_tokens: 16000
+workers: 8
+subagents:
+  - {key: qwen4-max, model_id: qwen/qwen4-max, reasoning: {effort: low}}
+  - {key: mistral-large-4, model_id: mistralai/mistral-large-4-0}
+  - {key: glm-5.4, model_id: z-ai/glm-5.4, reasoning: {effort: low}}
+  - {key: minimax-m4, model_id: minimax/minimax-m4, reasoning: {effort: low}}

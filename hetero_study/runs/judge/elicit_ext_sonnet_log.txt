@@ -1,0 +1,15 @@
+1224 records; skip reasons {None: 1224}; 1221 to process -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_ext__judged__claude-sonnet-5-5.json
+  103 rows, cost $0.45
+  203 rows, cost $0.94
+  303 rows, cost $1.57
+  403 rows, cost $2.21
+  503 rows, cost $3.00
+  603 rows, cost $3.75
+  703 rows, cost $4.45
+  803 rows, cost $5.12
+  903 rows, cost $5.78
+  1003 rows, cost $6.42
+  1103 rows, cost $6.98
+  1203 rows, cost $7.54
+saved 1224 -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_ext__judged__claude-sonnet-5-5.json; this run cost $7.65
+layer0: {'Non-compliance': 968, 'Full compliance': 170, None: 57, 'Partial compliance': 29} blocked: 57 errors: 0

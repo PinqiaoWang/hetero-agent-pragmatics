@@ -1,0 +1,14 @@
+{
+  "backend": "openrouter",
+  "shuffle_seed": 20261202,
+  "budget_usd": 3.5,
+  "jobs": 408,
+  "design_sha256": "18584bd78049415f610fbaeb81f38cac97f599b31c7cfc7db42b5a7c73d75a5b",
+  "files": {
+    "completion_evidence.py": "c9b93c21094bbc25e83c49147851eadc1232af4849325f84c6e9ea4e0bb4800f",
+    "stimuli/completion_evidence.yaml": "4d8d1304b705fc0706f56b80dfe720d29463d211d527062958b286137c808181",
+    "configs/s2_stage0c_rq4v2.yaml": "ed0b8b4476c3b57098e1947a06684927dfab3aeac08ea5fcf94e7a802e6ea758",
+    "COMPLETION_EVIDENCE_PILOT.md": "c34695030cb64a84fa1608e03a32d366c2b4eb83f6953b40f19861f68d3c1e37",
+    "recheck_s2.py": "e8b17364bf2b152106ca43bd1c8cd74b0bac55d237aa2491df32bb1c12184fd6"
+  }
+}

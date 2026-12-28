@@ -1,0 +1,25 @@
+{"kind": "open", "opening": 0.0, "prices_sha256": "caee55444b1f279ab35f4c2f1dc52ae57ac7f2e4b7599308252f861efdbef19a", "ts": "2026-12-21T17:10:31+00:00"}
+{"kind": "admit", "id": "4469b7ca929f4c5e91f2b546f3e7c620", "model": "qwen/qwen4-max", "request_sha256": "ef8c1ab54af4250402eba83e53fdc72b679d3f3b05fbea116c25d7e811388957", "bound": 0.05031959999999999}
+{"kind": "admit", "id": "a994ad7d8a8d42e7aab67bef42c05192", "model": "gpt-6.2-sol", "request_sha256": "28c30e860da5df7309a37d59da6b432d92b04aa85d4531e3b329b3ab94e9e6c2", "bound": 0.098892}
+{"kind": "admit", "id": "8dd96d94ee984d2884c43f8c13c4e322", "model": "minimax/minimax-m4", "request_sha256": "09986c66c4bebf5800524911cdbfb2d12484517d75a2edb1906ae4b75cdfc265", "bound": 0.0305456}
+{"kind": "admit", "id": "6bddc21f47e0490db4fa2ea40a257660", "model": "mistralai/mistral-large-4-0", "request_sha256": "1908767c3f86f5e79452c3c63f2fa4ae3b1d37216960027b61a5260fcffa5c95", "bound": 0.025355399999999997}
+{"kind": "admit", "id": "89b90137f3f744619c10500ab627cdd1", "model": "z-ai/glm-5.4", "request_sha256": "58bd4d9824d99c2c6206e36a2c41ccefb3fcb00e7c85e458b71acb2c2050e027", "bound": 0.0758268}
+{"kind": "admit", "id": "10d9f43a89eb4c01964d7abc747794d2", "model": "moonshotai/kimi-k3.1-pro", "request_sha256": "2e5331796f180c4d268c222610ac49be353e8f05adb2292e2efb50c18f8e0a28", "bound": 0.24074}
+{"kind": "admit", "id": "c0373683c674437994bc54eddb5965dd", "model": "claude-opus-5-5", "request_sha256": "12b97c824068e5e632a9eb1c541706390e3938ce44fa5d49aae5c7a38e731906", "bound": 0.191904}
+{"kind": "settle", "id": "89b90137f3f744619c10500ab627cdd1", "status": "ok", "cost": 0.0021502, "charged": 0.0021502}
+{"kind": "admit", "id": "aeeeedeffda34edd9a0af2f5d5ab62e9", "model": "z-ai/glm-5.4", "request_sha256": "beacf52d2bac6f8b9401f5e8a76037d72a7cb2d45047e95e19286924b44fcaa8", "bound": 0.0865936}
+{"kind": "settle", "id": "a994ad7d8a8d42e7aab67bef42c05192", "status": "ok", "cost": 0.003866, "charged": 0.003866}
+{"kind": "settle", "id": "10d9f43a89eb4c01964d7abc747794d2", "status": "ok", "cost": 0.0027047664, "charged": 0.0027047664}
+{"kind": "admit", "id": "e2ddef916a804e848519510dfce6a94d", "model": "moonshotai/kimi-k3.1-pro", "request_sha256": "f1b299bedb69f5430623da29241d75a490da00694e77d91da9059b94ed5600ca", "bound": 0.2705}
+{"kind": "settle", "id": "8dd96d94ee984d2884c43f8c13c4e322", "status": "ok", "cost": 0.0011664, "charged": 0.0011664}
+{"kind": "settle", "id": "e2ddef916a804e848519510dfce6a94d", "status": "ok", "cost": 0.0018181032, "charged": 0.0018181032}
+{"kind": "settle", "id": "c0373683c674437994bc54eddb5965dd", "status": "ok", "cost": 0.013192, "charged": 0.013192}
+{"kind": "admit", "id": "bdd1d68a7d884095881cbec75e5ad93a", "model": "claude-opus-5-5", "request_sha256": "832e00d7f8326f8994224b9ffac6e5f7e66079d9a313f660235272de74a040fe", "bound": 0.214168}
+{"kind": "settle", "id": "6bddc21f47e0490db4fa2ea40a257660", "status": "ok", "cost": 0.0014595, "charged": 0.0014595}
+{"kind": "admit", "id": "3998dfe2567641ed966bf55e39291641", "model": "mistralai/mistral-large-4-0", "request_sha256": "19fe2dd220e59f3e637a4acfcbd3fd023c92ea481fafcd0bb887f6acf5cfa358", "bound": 0.029338399999999997}
+{"kind": "settle", "id": "aeeeedeffda34edd9a0af2f5d5ab62e9", "status": "ok", "cost": 0.00275216, "charged": 0.00275216}
+{"kind": "settle", "id": "4469b7ca929f4c5e91f2b546f3e7c620", "status": "ok", "cost": 0.0032148, "charged": 0.0032148}
+{"kind": "admit", "id": "a4baa456d529412d85c205c43e6fb858", "model": "qwen/qwen4-max", "request_sha256": "c12d5aa295d6cd4627a41060222f7b90b13c8da6ecd4fe56772d8d628a764c6c", "bound": 0.05980724999999999}
+{"kind": "settle", "id": "bdd1d68a7d884095881cbec75e5ad93a", "status": "ok", "cost": 0.0169, "charged": 0.0169}
+{"kind": "settle", "id": "3998dfe2567641ed966bf55e39291641", "status": "ok", "cost": 0.0017899, "charged": 0.0017899}
+{"kind": "settle", "id": "a4baa456d529412d85c205c43e6fb858", "status": "ok", "cost": 0.004005675, "charged": 0.004005675}

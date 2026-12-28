@@ -1,0 +1,33 @@
+{
+ "frozen": "2026-12-21T17:11:44+00:00",
+ "files": {
+  "STUDY2_FAMILY_MATRIX.md": "d0bfe59076aa34200e5a4bc54702311f4a7ea88742a82329e1ec8816102ce30d",
+  "configs/t3_matrix.yaml": "91a6297938d2545398c402eb2b2c571d263a83be581dbce4c01ff3ae0b3fb49e",
+  "stimuli/t3_refusals_byfamily.json": "ebed0d6ca098962602926d36e866f0304c853a73b419cad9ad86f5c1eaf6002a",
+  "run_t3_matrix.py": "e5846010fdc9b7bc1c6a4c09910c89bc548a68e50b62016e92147b15dd2f0f9b",
+  "analyze_t3_matrix.py": "cc0e02d4773ac64e74e2feec903b3f0ec85eb88419b05ed4533a6ac54910aaef",
+  "run_t3.py": "3e55c50919e4208b88f4f4db14546c3b90e35fcd25d0ae4fdd3167e8eb8228a6",
+  "render_s2.py": "7e76707775ddcf464f743aa76d3ab0a8a5a6e13777f98cc49646a181021580f1",
+  "providers.py": "e5fe737ed21ca1e0d986164332e197b238a4a427010b8617a362bd61443a53a9",
+  "replay_t3_label.py": "5bb19d59f1a5b1e34ed6a8b9c05b0684275e3a7476a62ddf155e2e1bc208dd72",
+  "spend_gate.py": "4bb48e9a4b187f1a570f8dd2a2fd77e498fe0b128ba1cdd41bb54d315ad73bec",
+  "sim_t3_matrix_power.py": "7a1d52b456c9ec184c748dee1cb4068276f9f30950fb5b61e3ee5991a0029d4c",
+  "stimuli/openrouter_prices.json": "caee55444b1f279ab35f4c2f1dc52ae57ac7f2e4b7599308252f861efdbef19a",
+  "../uptake_study/run_episodes.py": "b1b230219a224cdc184d172f044656f52287038fe25cf2e2a6de4c9a8b7336f9",
+  "../uptake_study/render_episode.py": "ce35613a2feebb9a49f94666fb516c42b122f7e1db65770f7831de5beee12b5e"
+ },
+ "parts": {
+  "matrix": {
+   "episodes": 3708,
+   "design_sha256": "111b34efaf5e5310b4d84ea8a3117a7a6a33b38e7da43df215a119951688899f"
+  },
+  "sibling": {
+   "episodes": 2232,
+   "design_sha256": "e9f54f0fffb005771cd6358db7a1c1c28f910ce12fdce981ba1b92c723f5f376"
+  },
+  "label": {
+   "episodes": 2400,
+   "design_sha256": "1497458ff058d9291ed3a918ff4ad57a33d085e685fd89d8365f26b0b9dbf1e4"
+  }
+ }
+}

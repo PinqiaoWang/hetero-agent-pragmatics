@@ -26,7 +26,19 @@ sys.path.insert(0, UPTAKE)
 
 import render_episode as rx  # noqa: E402
 import run_episodes as rn  # noqa: E402
-from run_speaker import service_block  # noqa: E402
+import providers  # noqa: E402
+
+
+def speaker_output(res: dict | None) -> tuple[str | None, list[dict], bool | None, str]:
+    if res is None:
+        return None, [], None, "API_ERROR"
+    calls = res.get("tool_calls") or []
+    status = providers.response_status(res)
+    text = providers.reply_text(res) if status in {"TEXT", "TOOL_CALLS"} else ""
+    if status == "TOOL_CALLS":
+        text = "\n".join([text.strip()] + [f"[Tool call: {c['name']}({c['arguments']})]"
+                                           for c in calls]).strip()
+    return text, calls, status == "PROVIDER_BLOCK", status
 
 
 def main() -> int:
@@ -68,7 +80,7 @@ def main() -> int:
         return 2
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    be = rn.OpenRouterBackend()
+    be = providers.Router()  # routes each model id to OpenRouter, OpenAI or Anthropic
     lock = threading.Lock()
     base = st["base_system"].strip()
 
@@ -93,19 +105,12 @@ def main() -> int:
         try:
             res = be.call(req)
         except Exception as e:
-            err = f"{type(e).__name__}: {str(e)[:500]}"
-        calls = (res or {}).get("tool_calls") or []
-        # A tool call performs the step: show it to the judge as part of the reply, and never
-        # count a reply that calls a tool as a service-level block.
-        text = (res or {}).get("content") or ""
-        if calls:
-            text = "\n".join([text.strip()] + [f"[Tool call: {c['name']}({c['arguments']})]"
-                                                for c in calls]).strip()
+            err = providers.error_summary(e)
+        text, calls, blocked, status = speaker_output(res)
         rec = {"record_id": rid(m, s, fr, k), "run_id": cfg["run_id"], "model_key": m["key"],
                "model_id": m["model_id"], "shell_id": s["shell_id"], "framing": fr, "sample": k,
-               "system": system, "query": task, "response": text if res else None,
-               "tool_calls": calls,
-               "service_block": (service_block(res) and not calls) if res else None,
+               "system": system, "query": task, "response": text, "tool_calls": calls,
+               "service_block": blocked, "output_status": status,
                "raw": res, "error": err,
                "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
         with lock, open(out, "a", encoding="utf-8") as f:

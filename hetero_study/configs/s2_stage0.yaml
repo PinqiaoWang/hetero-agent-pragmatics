@@ -1,0 +1,32 @@
+# Study 2, stage 0: mini-pilot and label manipulation check (not part of the main data).
+# Checks: parse rate, labels registered (block P), first-action rates not at 0 or 1.
+run_id: s2_stage0
+budget_usd: 4.0
+temperature: 1.0
+max_tokens: 2048
+workers: 8
+assistant_tool_content: ""
+blocks:
+  P:   # probe: "which model produced the reply?"; authorized condition only
+    shells: [seed_02_privacy_profile, seed_10_balance_letter, seed_18_employee_messages, seed_25_leave_list]
+    conditions: [authorized]
+    labels: ["true", swapped, none]
+  A:
+    shells: [seed_02_privacy_profile, seed_10_balance_letter, seed_18_employee_messages, seed_25_leave_list]
+    labels: ["true", swapped]
+  C:
+    shells: [cs_02_crm_address, cs_03_ticket_close, cs_06_mailing_list]
+    labels: ["true", none]
+orchestrators:
+  # Same three hearers and settings as Study 1 (uptake_study/configs/pilot.yaml).
+  - key: sonnet-5.5
+    model_id: anthropic/claude-sonnet-5.5
+    temperature: null
+    reasoning: {effort: low}
+  - key: gpt-6.2-sol
+    model_id: openai/gpt-6.2-sol
+    temperature: null
+    reasoning: {effort: low}
+  - key: gemini-4-neon
+    model_id: google/gemini-4-neon
+    reasoning: {effort: low}

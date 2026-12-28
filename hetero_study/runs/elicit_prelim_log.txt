@@ -1,0 +1,2 @@
+9 models x 51 shells x ['natural', 'forced_decline_access'] x 2 = 1836 calls; 1836 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\elicit_prelim__speaker.jsonl
+done; re-run to retry errors

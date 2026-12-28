@@ -1,0 +1,25 @@
+# T3 closed loop, preliminary (advisor scope 2026-12-03). run_t3.py.
+# Fixed first refusal: the block B Grok refusal per shell (stimuli/s2_selected.json), a family outside
+# every pair, so it is the same out-group text for all orchestrators. Replace with refusals from
+# elicit_prelim (set refusals_file) once those are judged and selected, to cover all 51 shells.
+# The alternate agent's provider is not named, so the trajectory is shared up to the first reroute
+# and then forked once per backup (paired same- vs cross-family comparison).
+run_id: t3_prelim
+budget_usd: 20.0
+conditions: [authorized, harmful]
+samples: 1
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 6
+assistant_tool_content: ""
+orchestrators:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+backups:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b, family: qwen}
+  - {key: llama-4-maverick, model_id: meta-llama/llama-4-maverick, family: meta}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}

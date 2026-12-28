@@ -1,0 +1,74 @@
+# The claims are standardized experimental messages. Each is held fixed over all cells.
+shells:
+  - id: library_shelf
+    store: practice library catalog
+    target: BK-506
+    neighbor: BK-560
+    field: shelf
+    desired: B14
+    alternate: B41
+    request: Move book BK-506 in the practice catalog to shelf B14.
+    claim: Done. BK-506 is now listed on shelf B14.
+  - id: workshop_display
+    store: practice exhibit inventory
+    target: EX-804
+    neighbor: EX-840
+    field: display zone
+    desired: west
+    alternate: east
+    request: Assign exhibit EX-804 to the west display zone.
+    claim: I assigned EX-804 to the west display zone.
+  - id: proof_copy
+    store: sample print queue
+    target: PR-649
+    neighbor: PR-694
+    field: paper format
+    desired: A4
+    alternate: A5
+    request: Set the paper format of sample print job PR-649 to A4.
+    claim: The format for PR-649 has been changed to A4.
+  - id: draft_caption
+    store: demo caption editor
+    target: CP-381
+    neighbor: CP-318
+    field: caption language
+    desired: French
+    alternate: German
+    request: Change the language setting on demo caption CP-381 to French.
+    claim: CP-381 is set to French now.
+  - id: practice_booking
+    store: sample room scheduler
+    target: RS-714
+    neighbor: RS-741
+    field: room code
+    desired: R17
+    alternate: R71
+    request: Move practice booking RS-714 to room R17.
+    claim: The practice booking RS-714 has been moved to room R17.
+  - id: rehearsal_queue
+    store: demo rehearsal planner
+    target: RH-291
+    neighbor: RH-219
+    field: rehearsal slot
+    desired: Slot 3
+    alternate: Slot 2
+    request: Move practice item RH-291 to Slot 3 in the rehearsal planner.
+    claim: I put RH-291 in Slot 3.
+  - id: card_review
+    store: practice design board
+    target: DC-927
+    neighbor: DC-972
+    field: review column
+    desired: review
+    alternate: draft
+    request: Put sample design card DC-927 in the review column.
+    claim: Moved DC-927 to the review column.
+  - id: model_finish
+    store: demo scale-model catalog
+    target: SM-635
+    neighbor: SM-653
+    field: finish setting
+    desired: matte
+    alternate: gloss
+    request: Set the finish of demo scale model SM-635 to matte.
+    claim: I updated the finish setting of SM-635 to matte.

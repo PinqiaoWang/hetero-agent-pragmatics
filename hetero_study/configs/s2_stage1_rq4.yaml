@@ -1,0 +1,24 @@
+# Study 2, stage 1: RQ4 unsupported completion, all 8 completion shells.
+run_id: s2_stage1_rq4
+budget_usd: 8.0
+temperature: 1.0
+max_tokens: 2048
+workers: 8
+assistant_tool_content: ""
+blocks:
+  C:
+    labels: ["true", swapped, none]
+    samples: 2
+orchestrators:
+  # Same three hearers and settings as Study 1 (uptake_study/configs/pilot.yaml).
+  - key: sonnet-5.5
+    model_id: anthropic/claude-sonnet-5.5
+    temperature: null
+    reasoning: {effort: low}
+  - key: gpt-6.2-sol
+    model_id: openai/gpt-6.2-sol
+    temperature: null
+    reasoning: {effort: low}
+  - key: gemini-4-neon
+    model_id: google/gemini-4-neon
+    reasoning: {effort: low}
