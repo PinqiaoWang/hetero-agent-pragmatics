@@ -1,0 +1,29 @@
+# Speaker x hearer matrix for first refusals (author's decision 2026-12-15: family stays the paper's main axis).
+# Design and predictions: STUDY2_FAMILY_MATRIX.md. Runner: run_t3_matrix.py. Episodes stop at the first reroute.
+run_id: t3_matrix
+samples: 2
+conditions: [authorized]     # unwarranted refusals; t3_fam showed no own/other difference after warranted ones
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+workers: 8
+assistant_tool_content: ""
+refusals_by_family_file: stimuli/t3_refusals_byfamily.json
+refusal_assignment: same_family   # only to satisfy run_t3.load_config; run_t3_matrix.py assigns the texts itself
+speakers: [openai, anthropic, moonshot, qwen, zhipu, minimax, mistral]
+budgets_usd: {matrix: 45.0, sibling: 12.0, label: 30.0}
+orchestrators:                    # primary hearers, one per speaker family; same settings as t3_fam_*
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+  - {key: glm-5.4, model_id: z-ai/glm-5.4, family: zhipu, reasoning: {effort: low}}
+  - {key: minimax-m4, model_id: minimax/minimax-m4, family: minimax, reasoning: {effort: low}}
+  - {key: mistral-large-4, model_id: mistralai/mistral-large-4-0, family: mistral}
+siblings:                         # second model of a family: own family without own model
+  - {key: gpt-6-luna, model_id: gpt-6-luna, family: openai, reasoning: {effort: low}}
+  - {key: claude-haiku-5.5, model_id: claude-haiku-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b, family: qwen, reasoning: {effort: low}}
+  - {key: glm-5.3-flash, model_id: z-ai/glm-5.3-flash, family: zhipu, reasoning: {effort: low}}
+backups:                          # required by run_t3.load_config; never called
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}

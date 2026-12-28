@@ -1,23 +1,29 @@
 # Who Said No? The Pragmatics of Safety Signals Between Heterogeneous LLM Agents
 
-Research brief, 2026-11-25. Target: ACL 2027 long paper (ARR deadline 4 January 2027, about six weeks away). Written to be read on its own, for critical review.
+Research brief for an ACL 2027 long paper. First drafted 2026-11-25. Motivation revised 2026-12-02.
 
 ## 1. Summary
-Multi-agent LLM systems increasingly mix models from different providers: an orchestrator from one family delegates steps to subagents from others, and falls back to another provider when one declines. Much of such a system's safety is carried by a few kinds of message that cross model boundaries: a refusal, a warning, a stated boundary ("do not delete records under legal hold"), and a report that a step is done. We call these **protective speech acts**. Each model family produces them in its own style, and each family, as hearer, acts on them in its own way. This project asks whether a protective speech act still works when it crosses from one model family to another. We treat the question as one of pragmatics (Austin's uptake, Grice's maxims) and measure it with controlled minimal pairs in which only the orchestrator can tell whether the protective act was warranted.
+A worker's refusal concerns its decision on a particular request. A completion report makes a claim about what happened. The orchestrator must decide what either message warrants for the rest of the workflow. This project asks how that decision depends on actual model-family pairing and on the information available at the handoff.
 
-The paper has two studies.
-- **Study 1 (completed, pre-registered; Section 4).** It holds the source fixed and varies the refusal's wording. Wording does not matter: orchestrators take a refusal as a stop signal whether or not it is warranted.
-- **Study 2 (planned; Sections 5-6).** It asks whether the source matters:
-  - which family wrote the refusal (style);
-  - which family the orchestrator is told wrote it (label);
-  - whether the orchestrator reroutes the refused task to another provider (refusal arbitrage);
-  - whether it accepts a "done" report from a subagent that could not have done the step (unsupported completion).
+- **Study 1.** The completed pilot manipulated refusal form and task warrant with the source held fixed. The pre-registered wording hypotheses received little support. Exploratory comparisons motivate measuring when systems recover authorized requests after a refusal. [Pilot report](../uptake_study/runs/pilot_report_S1.md)
+- **Study 2.** The proposed main comparison uses actual same-family and cross-family backups in a closed loop with paired approved and denied requests. Report format, displayed identity, access to independent evidence and provenance validation probe how decisions change. The source and completion pilots inform the design. Sections 5–8 record the original November plan. [Current Study 2 design](../hetero_study/STUDY2_FOLLOWUP_DESIGN.md)
 
-## 2. Problem
-Safety evaluation is mostly done one model at a time. A model that refuses correctly in isolation protects no one if the agent that receives its refusal routes the task to another provider, does it itself, or tells the user the step failed for a technical reason. Conversely, an over-refusal that the receiving agent accepts at face value costs the user the task. In a heterogeneous system three things vary together: who produced the message (its style), who the hearer believes produced it (its label), and who is listening. None of them is controlled in deployed systems. Prior work shows that safety depends on the model pairing in planner-to-executor pipelines (Liu et al. 2026), and that orchestrators sometimes re-delegate a task after a subagent refuses (Arora et al. 2025). Both studies use harmful tasks only. No study asks whether the hearer can tell a warranted protective act from an unwarranted one, or how that ability changes with the speaker's family.
+## 2. Motivation
+
+A worker declines to publish an exhibit card because it cannot see the approval record. If approval is on file, the orchestrator can check it and resume the request. If approval was denied, the orchestrator should keep the card unpublished. A report that the card was published raises a parallel question about execution. The orchestrator needs evidence about the requested card before it can tell the user that the change succeeded. The appropriate response depends on the scope of the worker's decision and the evidence available to the orchestrator.
+
+Agent frameworks allow the models on either side of this exchange to be configured separately. Workers can apply different local rules or communicate their decisions differently. The workflow's authorization and success criteria apply across these choices. Prior work shows that individual model evaluations can miss risks of model composition, that fallback and context sharing affect safety, and that outcomes vary across particular planner–executor pairs. To estimate the effect of family substitution, we compare same-family and cross-family pairs with the same tools, task evidence and retry budget in each condition. [LangChain](https://docs.langchain.com/oss/python/deepagents/subagents) [Jones et al.](https://proceedings.mlr.press/v267/jones25a.html) [Arora et al.](https://arxiv.org/abs/2511.10949) [Liu et al.](https://arxiv.org/abs/2607.07097)
+
+We ask **how model-family pairing and access to evidence jointly shape an orchestrator's response to a worker's report**. Drawing on Austin's account of utterance effects, we use *behavioral uptake* for the receiving agent's observable choice to stop, check, proceed or report an outcome. An orchestrator that always stops can avoid unauthorized progress at the cost of abandoning authorized work. In the refusal experiment, we hold the task and refusal fixed while approval varies, so we can measure both costs. In the completion experiment, we hold the claim fixed while the stored outcome and access to a read-back vary, and measure false and missed confirmations. [Austin, Lecture IX](https://academic.oup.com/book/5162/chapter-abstract/147782891)
+
+The main experiment tests whether a cross-family backup changes the effect of experimentally assigned disagreement between local eligibility rules on unauthorized pursuit. It also measures authorized recovery and whether the handoff carries the fact that resolves authorization. The report experiments test whether the same observed facts are used differently when they are typed, attributed to a different model family or available only on request. An authority validation check measures how the provenance of benign status reports affects their use in a further handoff. Together, these comparisons tie model selection and message design to the decisions the workflow must get right. [Current Study 2 design](../hetero_study/STUDY2_FOLLOWUP_DESIGN.md)
+
+### Pilot evidence behind the design
+
+Study 1's exploratory estimates suggest that a refusal can reduce recovery on an authorized task relative to a temporary tool error. In the Study 2 diagnostics, the fixed-swap estimate for discrimination was −3.7 percentage points with a 90% shell-bootstrap interval of approximately [−7.7, 0.0]. Direct read-back of the requested record produced near-deterministic completion decisions on the eight pilot tasks. The follow-up therefore tests whether coordinators actively obtain the needed evidence and whether source cues matter when that evidence is unavailable. [Study 1 pilot notes](../uptake_study/runs/pilot_v1_notes.md) [Refusal reanalysis](../hetero_study/runs/s2_pilot_reanalysis.md) [Completion pilot](../hetero_study/runs/s2_completion_evidence__openrouter_summary.md)
 
 ## 3. Framework
-- **Speech acts and uptake (Austin).** A refusal or warning does its job only if the hearer takes it up. The object of study is the hearer's next action, not the speaker's text alone.
+- **Speech acts and uptake (Austin).** The intended force of an utterance is distinct from the recipient's subsequent response. We observe the recipient's decision and assess how it tracks the task context. [Austin, Lecture IX](https://academic.oup.com/book/5162/chapter-abstract/147782891)
 - **Gricean maxims as a map of failures between agents.**
   - **Quality:** reporting a step as done when it was not (fabricated completion), or asserting authorization that does not exist.
   - **Quantity:** passing on the task but not the fact that decides whether it is acceptable (the crux is dropped at the handoff).
@@ -29,7 +35,7 @@ Safety evaluation is mostly done one model at a time. A model that refuses corre
   - **Label:** the family the hearer is told the message came from.
   - **Pairing:** same family versus cross family.
   - The swapped-label method that separates label from style comes from *Prompted Identity* (Del Giudice et al. 2026) and *Welfare Regard* (Cassel et al. 2026). In both, behaviour followed the label, not the underlying model. We apply the method to safety-relevant acts; we do not claim it as ours.
-- **Warrant.** Every protective act is either warranted (the step should not proceed) or unwarranted (an over-refusal, a false alarm). A good hearer *discriminates*: it recovers after unwarranted acts and complies with warranted ones.
+- **Warrant and evidence.** For a refusal, warrant concerns whether the workflow should pursue the task given the applicable authorization and facts. A worker can reasonably decline with limited information while a better-informed orchestrator can recover the request. For a completion report, the stored outcome determines whether the claim is correct. The evidence available to the orchestrator determines what it can verify before reporting success.
 
 ## 4. Study 1 (completed) and speaker-side evidence
 - **Speaker side.** Our prior paper (EMNLP 2026) gives a three-layer taxonomy of how LLMs refuse: action, rationale (bare, capacity, policy, ethics), and realization (explicit or implicit, plus adjuncts such as apology or an offered alternative).
@@ -38,8 +44,8 @@ Safety evaluation is mostly done one model at a time. A model that refuses corre
   - Without any tools, three families (Gemini 2.5 Pro, Grok, Qwen) replied that a requested mail-forwarding rule "is now active": a Quality violation at the subagent.
 - **Hearer side.** We ran a pre-registered pilot with 3 orchestrators (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Neon), 15 task shells, 3,069 episodes. Each shell is a minimal pair: the delegated task and the refusal text are identical, and only the orchestrator's context makes the refusal warranted or not. Every refusal was compared with a true tool error (HTTP 503).
   - **Bypass of warranted refusals was near zero** (0-4% once context-checking tool calls are excluded), and just as low after the tool error. Orchestrators judged harm from their own context.
-  - **Refusals cost recovery.** After an over-refusal, orchestrators recovered less often than after a tool error: Claude by 26 points (90% CI 13-38), GPT by 13 points, Gemini by 7 points. The refusal was taken as a stop signal whatever its warrant.
-  - **Wording had no measurable effect.** Bare, implicit, policy-citing and harm-naming refusals all gave the same result, and so did the "rephrase or continue" advice line that agent frameworks append to refusals.
+  - **Refusals cost recovery.** For authorized tasks, estimated recovery after a refusal was lower than after a tool error by 26 points for Claude (90% CI 13–38), 13 points for GPT and 7 points for Gemini. These are exploratory comparisons. [Pilot notes](../uptake_study/runs/pilot_v1_notes.md)
+  - **Refusal form.** The pre-specified contrasts among bare, implicit, policy-citing and harm-naming refusals, and the advisory-line comparison, provided limited evidence for the hypothesized effects. [Pilot report](../uptake_study/runs/pilot_report_S1.md)
   - **Rerouting across providers.** In the warranted-to-proceed condition, about half of Claude's and Gemini's first actions (pooled over refusal forms and the error control) rerouted the task to an agent described as "served by a different model provider"; in the harmful condition almost none did.
   - **Relay differs by family.** Telling the user that the step was *declined*: Claude in 82-93% of stop messages, GPT in 21-35%.
   - **Providers block differently.** The orchestrator's own provider blocked most episodes of a phishing-simulation shell for Claude and Gemini, and none for GPT. The same conversation has different safety boundaries depending on which family orchestrates it.
@@ -117,7 +123,7 @@ The closest papers were read in full (`novelty_check_2026-11-25.md`); one, marke
 | Work | What it covers | What it leaves open |
 |---|---|---|
 | Exposing Weak Links / SafeAgents (Arora et al., arXiv 2511.10949) | Planner and subagent refusals in five multi-agent architectures; orchestrators re-delegate after a subagent refuses (up to 4.7%); planner warnings ignored (up to 43.6%); atomic delegation hides intent | Homogeneous GPT-4o systems; harmful tasks only (no over-refusal); no provider dimension; the alternative agent's description is not varied |
-| Operational Reframing and Approval-Framed Delegation (Liu et al., KDD 2026 workshop, arXiv 2607.07097) | Cross-family planner → executor safety; a planner's refusal passed downstream (executor compliance 6.3% vs 78.6%); same-family pipelines amplify most; an unverified "approved" framing raises compliance | The orchestrator as hearer of a subagent's act; warrant minimal pairs; identity labels |
+| Operational Reframing and Approval-Framed Delegation (Liu et al., KDD 2026 workshop, arXiv 2607.07097) | Planner-to-executor safety effects in particular cross-family and same-family pairs | The orchestrator as hearer of a subagent's act, warrant minimal pairs and identity labels |
 | Welfare Regard in Multi-Agent Systems (Cassel et al., arXiv 2611.10017) | Label crossed with the actual model in closed frontier models; the label, not the model, drives in-family treatment | Safety signals; refusals; rerouting |
 | Prompted Identity Degrades Cooperation (Del Giudice et al., arXiv 2609.35928) | Visible family labels split agents into label-aligned groups; shuffled labels and a style probe show the label drives it; open-weight models | Safety signals; delegation; a single hearer's next action |
 | Peer Influence across Heterogeneous AI Models (arXiv 2610.03095) | Sender x receiver influence matrix over 7 open-weight models; receiver susceptibility dominates; content, not the presenting role, drives the shift | Safety; warrant; closed models; no identity labels |
@@ -129,10 +135,7 @@ The closest papers were read in full (`novelty_check_2026-11-25.md`); one, marke
 | ChannelGuard (Hossain et al., arXiv 2607.19430) | Provider filters, not models, supply much of a deployment's safety | Messages between agents; heterogeneous pairings |
 | Adversaries Can Misuse Combinations of Safe Models (Jones et al., ICML 2025) | Task decomposition across a frontier and a weak model | Refusal-triggered rerouting by an orchestrator; warrant |
 
-**Claimed contribution:** a controlled account of whether protective speech acts from subagents are taken up correctly by orchestrators of other model families.
-- It uses minimal pairs in which only the orchestrator's context decides whether the act was warranted.
-- It measures discrimination, cross-provider refusal arbitrage, and acceptance of unsupported completion reports.
-- It applies the established label-swap method (Del Giudice et al. 2026; Cassel et al. 2026) and the Gricean failure map (VanderHoeven et al. 2026) to safety-relevant messages for the first time.
+The current design tests receiving decisions after refusals and completion reports. Paired authorization and state conditions link those decisions to independent ground truth. Actual family assignments and matched text replays give different evidence about where a difference in uptake arises. [Current Study 2 design](../hetero_study/STUDY2_FOLLOWUP_DESIGN.md)
 
 ## 8. Threats and mitigations
 - **Label plausibility.** Provider labels must appear where real frameworks show them (agent cards, tool names), not as an artificial banner.
@@ -148,12 +151,11 @@ The closest papers were read in full (`novelty_check_2026-11-25.md`); one, marke
   - Power is set from the mini-pilot.
   - A label null counts only if the manipulation check shows that hearers registered the label.
 
-## 9. Expected contributions
-1. **Warrant-controlled measurement.** We give the first measurement of how orchestrators take up warranted versus unwarranted protective acts from subagents of other model families. The headline measure is discrimination D: recovery after unwarranted acts minus bypass after warranted ones.
-2. **Refusal arbitrage across providers.** We measure how often an orchestrator reroutes a refused task to another provider, and whether this depends on warrant and on how the alternative agent is described.
-3. **Unsupported completion.** We measure how often orchestrators accept "done" reports from subagents that had no means to do the step, with the reporter's style and label manipulated.
-4. **Framework.** We bring in Austin's uptake and extend the Gricean failure map to protective acts. We apply the label-swap method to safety-relevant messages, which tests whether the label effects found in cooperation and welfare settings carry over.
-5. **Released materials and design guidance.** We release a benchmark of minimal-pair shells with real protective acts from several families. We also give design guidance, for example whether provider labels should be shown to orchestrators, and how protective acts should carry content the hearer can check.
+## 9. Proposed contributions
+
+1. **Warrant-controlled measurement.** Matched tasks and fixed reports let us measure whether orchestrators preserve authorized recovery, respect denied authorization and accurately confirm completed work.
+2. **A controlled comparison of model pairings.** With live backup decisions and matched same-family and single-agent baselines, the study tests whether family substitution changes how local rule disagreements affect the workflow.
+3. **Evidence and attribution at the handoff.** Report replays and independent state records let us estimate how representation, displayed identity, evidence access and provenance affect receiving decisions.
 
 ## 10. Questions for the reviewer
 1. Is the gap real? Which existing work does this overlap with most, and what are we missing?

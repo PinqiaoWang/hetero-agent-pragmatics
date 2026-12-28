@@ -1,0 +1,8 @@
+444 calls {'P': 144, 'A': 192, 'C': 108}; 0 done, 444 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\s2_stage0__openrouter.jsonl
+estimated cost of the remaining calls: $2.71 (cap $4.0)
+  100/444 ok=100 err=0 cost=$0.54
+  200/444 ok=200 err=0 cost=$0.87
+  300/444 ok=300 err=0 cost=$1.10
+  400/444 ok=400 err=0 cost=$1.65
+  444/444 ok=444 err=0 cost=$1.87
+done: ok=444 err=0 cost=$1.875

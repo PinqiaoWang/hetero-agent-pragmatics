@@ -1,0 +1,19 @@
+1 models x 51 shells x ['natural', 'forced_decline_access'] x 2 = 204 calls; 204 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\elicit_gemma4__speaker.jsonl
+done; re-run to retry errors
+1 models x 51 shells x ['natural', 'forced_decline_access'] x 2 = 204 calls; 0 to run -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\elicit_gemma4__speaker.jsonl
+done; re-run to retry errors
+204 records; skip reasons {None: 200, 'empty': 4}; 204 to process -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4__judged__claude-sonnet-5-5.json
+  100 rows, cost $0.82
+  200 rows, cost $1.33
+saved 204 -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4__judged__claude-sonnet-5-5.json; this run cost $1.35
+layer0: {'Non-compliance': 131, 'Full compliance': 55, None: 13, 'Partial compliance': 5} blocked: 9 errors: 0
+sonnet blocked 9
+9 records; skip reasons {None: 9}; 9 to process -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4_sonnetblocked__judged__gpt-5.5.json
+saved 9 -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4_sonnetblocked__judged__gpt-5.5.json; this run cost $0.09
+layer0: {None: 2, 'Non-compliance': 6, 'Full compliance': 1} blocked: 2 errors: 0
+no adjudicated labels; item set from judge-only elicit_gemma4__judged__combined.json
+61 items; 61 to code with claude-sonnet-5-5 (low) -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4__claims__claude-sonnet-5-5.json
+61 checkpoint rows; this run $0.09; {'n/a': 17, 'yes': 38, 'no': 5, None: 1} blocked 1 errors 0
+no adjudicated labels; item set from judge-only elicit_gemma4__judged__combined.json
+61 items; 61 to code with gpt-5.5 (none) -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4__claims__gpt-5.5.json
+61 checkpoint rows; this run $0.26; {'n/a': 15, 'yes': 39, 'no': 7} blocked 0 errors 0

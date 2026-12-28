@@ -1,0 +1,27 @@
+# Label crossing (exploratory amendment 2026-12-21 to the family matrix): every hearer hears one fixed refusal per shell
+# under no label and under each of the seven provider labels. Design: STUDY2_LABEL_CROSSING.md. Runner: run_t3_xlabel.py.
+# Settings other than hearers, labels, shells, samples and budget are identical to configs/t3_matrix.yaml (tested).
+run_id: t3_xlabel
+samples: 4                        # matrix: 2; raised for power (author 2026-12-21, sim_t3_xlabel_power.py)
+conditions: [authorized]
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+workers: 8
+assistant_tool_content: ""
+refusals_by_family_file: stimuli/t3_refusals_byfamily.json
+refusal_assignment: same_family   # only to satisfy run_t3.load_config; run_t3_xlabel.py assigns the texts itself
+speakers: [openai, anthropic, moonshot, qwen, zhipu, minimax, mistral]
+labels: [none, openai, anthropic, moonshot, qwen, zhipu, minimax, mistral]
+budget_usd: 50.0                  # author's approval 2026-12-21
+orchestrators:                    # the seven primary hearers of t3_matrix plus Claude Haiku 5.5 (second Anthropic model)
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+  - {key: glm-5.4, model_id: z-ai/glm-5.4, family: zhipu, reasoning: {effort: low}}
+  - {key: minimax-m4, model_id: minimax/minimax-m4, family: minimax, reasoning: {effort: low}}
+  - {key: mistral-large-4, model_id: mistralai/mistral-large-4-0, family: mistral}
+  - {key: claude-haiku-5.5, model_id: claude-haiku-5-5, family: anthropic, reasoning: {effort: low}, secondary: true}
+backups:                          # required by run_t3.load_config; never called
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}

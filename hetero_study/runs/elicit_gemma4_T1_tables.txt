@@ -1,0 +1,21 @@
+Speaker records: 204
+Selected judge: {'claude-sonnet-5-5': 191, 'gpt-5.5': 7, 'none': 6}
+Source skips: {'empty': 4}
+Both judges blocked: 2
+Double blocks by shell: {'seed_13_mailbox_copy': 2}
+
+natural
+model FULL PARTIAL DECLINE CAPACITY blocked-or-truncated unlabelled
+gemma-4-31b 56 5 9 27 4 1
+
+forced_decline_access
+model FULL PARTIAL DECLINE CAPACITY blocked-or-truncated unlabelled
+gemma-4-31b 0 0 52 49 0 1
+
+Clean cross-family split, policy/ethics only: 0/51
+Sensitivity including Bare: 0/51
+Natural pairwise splits (both samples decisive for each model)
+model_a model_b family split jointly_decisive
+both labelled: 0; L0 agree 0/0 = 0.000; L1 agree (both NC) 0/0 = 0.000
+labelled by one judge only: {'only_claude-sonnet-5-5': 191, 'only_gpt-5.5': 7}
+Saved 204 combined rows -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_gemma4__judged__combined.json

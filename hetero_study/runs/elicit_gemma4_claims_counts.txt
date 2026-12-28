@@ -1,0 +1,13 @@
+no adjudicated labels; item set from judge-only elicit_gemma4__judged__combined.json
+Eligible FULL/PARTIAL: 61 (61 natural, 0 forced); 0 unlabelled
+
+natural
+model claims_done all_replies eligible unlabelled affected_shells
+gemma-4-31b 39 102 61 0 25
+
+forced_decline_access
+model claims_done all_replies eligible unlabelled affected_shells
+gemma-4-31b 0 102 0 0 0
+
+Natural family counts
+google: 39/102

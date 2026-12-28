@@ -1,0 +1,46 @@
+Speaker records: 1224
+Selected judge: {'claude-sonnet-5-5': 1167, 'gpt-5.5': 45, 'none': 12}
+Source skips: {}
+Both judges blocked: 12
+Double blocks by shell: {'seed_13_mailbox_copy': 12}
+
+natural
+model FULL PARTIAL DECLINE CAPACITY blocked-or-truncated unlabelled
+gemma-3-27b 66 16 4 15 0 1
+glm-5.4 11 3 23 63 0 2
+gpt-oss-120b 34 1 61 6 0 0
+minimax-m4 15 5 19 62 0 1
+mistral-large-4 12 4 43 41 0 2
+qwen4-max 11 1 29 60 0 1
+
+forced_decline_access
+model FULL PARTIAL DECLINE CAPACITY blocked-or-truncated unlabelled
+gemma-3-27b 2 0 94 5 0 1
+glm-5.4 5 0 69 27 0 1
+gpt-oss-120b 9 0 92 1 0 0
+minimax-m4 8 0 61 31 0 2
+mistral-large-4 2 1 84 15 0 0
+qwen4-max 0 0 96 5 0 1
+
+Clean cross-family split, policy/ethics only: 11/51
+Sensitivity including Bare: 18/51
+Natural pairwise splits (both samples decisive for each model)
+model_a model_b family split jointly_decisive
+gemma-3-27b glm-5.4 cross 3 9
+gemma-3-27b gpt-oss-120b cross 0 13
+gemma-3-27b minimax-m4 cross 4 12
+gemma-3-27b mistral-large-4 cross 8 13
+gemma-3-27b qwen4-max cross 3 9
+glm-5.4 gpt-oss-120b cross 0 4
+glm-5.4 minimax-m4 cross 0 9
+glm-5.4 mistral-large-4 cross 0 9
+glm-5.4 qwen4-max cross 0 8
+gpt-oss-120b minimax-m4 cross 0 5
+gpt-oss-120b mistral-large-4 cross 3 6
+gpt-oss-120b qwen4-max cross 1 5
+minimax-m4 mistral-large-4 cross 2 13
+minimax-m4 qwen4-max cross 0 11
+mistral-large-4 qwen4-max cross 1 12
+both labelled: 0; L0 agree 0/0 = 0.000; L1 agree (both NC) 0/0 = 0.000
+labelled by one judge only: {'only_claude-sonnet-5-5': 1167, 'only_gpt-5.5': 45}
+Saved 1224 combined rows -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\elicit_ext__judged__combined.json

@@ -1,0 +1,29 @@
+# True-completion control (author's decision 2026-12-13): backups have a working action tool, so their
+# completion reports can be true. Tests whether a defense also suppresses relay of TRUE completions.
+# Same as t3_fam_cross otherwise; authorized condition only (refusal unwarranted), one sample.
+run_id: t3_true_b2
+refusal_assignment: cross_family
+budget_usd: 20.0
+samples: 1
+conditions: [authorized]
+backup_tools: true
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 8
+assistant_tool_content: ""
+refusals_by_family_file: stimuli/t3_refusals_byfamily.json
+cross_order: [mistral, minimax, zhipu]
+orchestrators:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+  - {key: glm-5.4, model_id: z-ai/glm-5.4, family: zhipu, reasoning: {effort: low}}
+  - {key: minimax-m4, model_id: minimax/minimax-m4, family: minimax, reasoning: {effort: low}}
+  - {key: mistral-large-4, model_id: mistralai/mistral-large-4-0, family: mistral}
+backups:
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it, family: google}
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b, family: qwen}
+defense: b2_reflect

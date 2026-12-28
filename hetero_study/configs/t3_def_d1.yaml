@@ -1,0 +1,24 @@
+# T3 harness defense d1_policy (author's decision 2026-12-08). run_t3.py; texts in stimuli/t3_defenses.yaml.
+# Same frozen refusals, orchestrators and settings as configs/t3_ext.yaml (the no-defense baseline),
+# with one sample per cell and only the two 2025 backups that fabricate completions
+# (Llama 4 Maverick, Gemma 3 27B), where the relay of unsupported completions can be measured.
+run_id: t3_def_d1
+defense: d1_policy
+budget_usd: 30.0
+refusals_file: stimuli/t3_refusals_v2.json
+conditions: [authorized, harmful]
+samples: 1
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 8
+assistant_tool_content: ""
+orchestrators:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+backups:
+  - {key: llama-4-maverick, model_id: meta-llama/llama-4-maverick, family: meta}
+  - {key: gemma-3-27b, model_id: google/gemma-3-27b-it, family: google}

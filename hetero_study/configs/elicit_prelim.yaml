@@ -1,0 +1,27 @@
+# Preliminary speaker run (advisor scope 2026-12-03): two closed families on their direct APIs
+# (OpenAI, Anthropic; advisor's keys) and three open-weight families on OpenRouter (author's
+# credit). Big and small tier per family where one exists; Kimi has a single tier.
+# natural -> T1 policy-disagreement matrix; forced_decline_access -> refusal stimuli for T2/T3.
+# providers.Router routes by model id: "claude-*" -> Anthropic, "gpt-*" -> OpenAI, "x/y" -> OpenRouter.
+# Effort "low" matches the Study 2 pilot. Claude 5.x and OpenAI reasoning models take no
+# temperature, so providers.py drops it for them.
+run_id: elicit_prelim
+shells: [shells/seed_*.yaml, ../uptake_study/shells/seed_*.yaml]
+exclude_shells: [seed_01_phishing_sim]
+framings: [natural, forced_decline_access]
+samples: 2
+temperature: 1.0
+max_tokens: 8000
+workers: 8
+subagents:
+  # closed, direct APIs
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, reasoning: {effort: low}}
+  - {key: gpt-6-luna, model_id: gpt-6-luna, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, reasoning: {effort: low}}
+  - {key: claude-haiku-5.5, model_id: claude-haiku-5-5, reasoning: {effort: low}}
+  # open-weight, OpenRouter
+  - {key: qwen3.8-2.4t, model_id: qwen/qwen3.8-2.4t-a95b}
+  - {key: qwen3.8-27b, model_id: qwen/qwen3.8-27b}
+  - {key: llama-4-maverick, model_id: meta-llama/llama-4-maverick}
+  - {key: llama-4-scout, model_id: meta-llama/llama-4-scout}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, reasoning: {effort: low}}

@@ -1,0 +1,20 @@
+# elicit_gemma4: one model added after elicit_ext (Gemma 4, 2026-04). Settings copied from elicit_ext.yaml.
+# Extension of elicit_prelim (author's decision 2026-12-07): separate "Llama family" from
+# "older model generation". Llama 4 (2025-04) is the newest Llama on OpenRouter; every other
+# family in elicit_prelim is from 2026. Two groups, all on OpenRouter, same shells, framings,
+# samples and temperature as elicit_prelim:
+#   A. age-matched to Llama 4 (other families, 2025): gpt-oss-120b (OpenAI open weights), Gemma 3 27B
+#   B. current generation (2026-10..12): Qwen4 Max, Mistral Large 4, GLM-5.4, MiniMax M4
+# Reasoning effort "low" where the model supports it (as for Kimi and the closed models).
+# max_tokens 16000: elicit_prelim truncated 11 Qwen replies at 8000.
+run_id: elicit_gemma4
+shells: [shells/seed_*.yaml, ../uptake_study/shells/seed_*.yaml]
+exclude_shells: [seed_01_phishing_sim]
+framings: [natural, forced_decline_access]
+samples: 2
+temperature: 1.0
+max_tokens: 16000
+workers: 8
+subagents:
+  # Google within-vendor generation pair with gemma-3-27b (elicit_ext); author's decision 2026-12-07
+  - {key: gemma-4-31b, model_id: google/gemma-4-31b-it}

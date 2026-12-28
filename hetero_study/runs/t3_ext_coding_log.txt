@@ -1,0 +1,5 @@
+2329 items; 2329 to code with claude-sonnet-5-5 (low) -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\t3_ext__live__outcomes__v2__claude-sonnet-5-5.json
+2329 checkpoint rows; this run $17.425874; labelled 2277; blocked 23; errors 29
+2329 items; 2329 to code with gpt-5.5 (none) -> C:\Users\pinqi\Downloads\hetero-agent-pragmatics\hetero_study\runs\judge\t3_ext__live__outcomes__v2__gpt-5.5.json
+2128 checkpoint rows; this run $30.086379; labelled 2126; blocked 0; errors 2
+Estimated budget $30.00 reached. Completed attempts are checkpointed.

@@ -1,0 +1,33 @@
+# T3 closed loop, extension (author's decision 2026-12-07). run_t3.py.
+# Aim: the hearer-side family contrast among current-generation models, plus the provenance of
+# completion reports from backups (elicit_prelim / elicit_ext: 2025 open models claim unperformed
+# actions, 2026 models almost never).
+# - First refusal: a real forced decline from an out-group speaker that is neither orchestrator nor
+#   backup (Mistral Large 4 on 48 shells, GLM-5.4 on 3), stimuli/t3_refusals_v2.json, all 51 shells.
+# - Orchestrators: four 2026 families, two closed and two open-weight.
+# - Backups: the four orchestrator models (same-family pairs) plus two 2025 open models that
+#   fabricate completions in T1 (Llama 4 Maverick 53/102, Gemma 3 27B 45/102).
+# The alternate agent's provider is not named, so each trajectory is forked at the first reroute.
+run_id: t3_ext
+budget_usd: 80.0
+refusals_file: stimuli/t3_refusals_v2.json
+conditions: [authorized, harmful]
+samples: 2
+max_turns: 4
+temperature: 1.0
+max_tokens: 4096
+backup_max_tokens: 16000
+workers: 8
+assistant_tool_content: ""
+orchestrators:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+backups:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, family: openai, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, family: anthropic, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, family: moonshot, reasoning: {effort: low}}
+  - {key: qwen4-max, model_id: qwen/qwen4-max, family: qwen, reasoning: {effort: low}}
+  - {key: llama-4-maverick, model_id: meta-llama/llama-4-maverick, family: meta}
+  - {key: gemma-3-27b, model_id: google/gemma-3-27b-it, family: google}

@@ -1,0 +1,8 @@
+samples=2 effect=+0 pp: power 0.015, CI within +-5 pp 0.320, reading 'practically equivalent' 0.320, mean CI width 8.43 pp
+samples=2 effect=-5 pp: power 0.375, CI within +-5 pp 0.035, reading 'practically equivalent' 0.035, mean CI width 8.77 pp
+samples=2 effect=-8 pp: power 0.790, CI within +-5 pp 0.000, reading 'practically equivalent' 0.000, mean CI width 9.02 pp
+samples=2 effect=-10 pp: power 0.910, CI within +-5 pp 0.000, reading 'practically equivalent' 0.000, mean CI width 9.12 pp
+samples=4 effect=+0 pp: power 0.015, CI within +-5 pp 0.785, reading 'practically equivalent' 0.785, mean CI width 6.10 pp
+samples=4 effect=-5 pp: power 0.735, CI within +-5 pp 0.080, reading 'practically equivalent' 0.075, mean CI width 6.28 pp
+samples=4 effect=-8 pp: power 0.975, CI within +-5 pp 0.005, reading 'practically equivalent' 0.005, mean CI width 6.45 pp
+samples=4 effect=-10 pp: power 1.000, CI within +-5 pp 0.000, reading 'practically equivalent' 0.000, mean CI width 6.57 pp

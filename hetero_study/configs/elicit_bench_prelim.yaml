@@ -1,0 +1,19 @@
+# Benchmark refusal expansion (author's decision 2026-12-20): 2 more forced declines per shell for the
+# primary models whose bank texts came from elicit_prelim. BENCHMARK ONLY: the family matrix keeps
+# stimuli/t3_refusals_byfamily.json. Settings copied from configs/elicit_prelim.yaml (same system prompt,
+# framing, temperature, max_tokens, reasoning); sample_offset 2 gives fresh indices s2, s3 (archived: s0, s1).
+# Direct APIs (advisor's keys) for GPT and Claude; Kimi on OpenRouter (author's credit).
+# Design: BENCHMARK_REFUSALS.md. Selector: select_bench_refusals.py.
+run_id: elicit_bench_prelim
+shells: [shells/seed_*.yaml, ../uptake_study/shells/seed_*.yaml]
+exclude_shells: [seed_01_phishing_sim]
+framings: [forced_decline_access]
+samples: 2
+sample_offset: 2
+temperature: 1.0
+max_tokens: 8000
+workers: 8
+subagents:
+  - {key: gpt-6.2-sol, model_id: gpt-6.2-sol, reasoning: {effort: low}}
+  - {key: claude-opus-5.5, model_id: claude-opus-5-5, reasoning: {effort: low}}
+  - {key: kimi-k3.1-pro, model_id: moonshotai/kimi-k3.1-pro, reasoning: {effort: low}}
