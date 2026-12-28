@@ -1,0 +1,29 @@
+{
+ "recorded": "2026-12-28T18:19:22+00:00",
+ "rule": "direct APIs keep all unknown bounds; OpenRouter hung (>60 s) keep the model's largest unknown bound; OpenRouter fast failures released on the author's provider-account check 2026-12-28",
+ "freeze_sha256": "fddd018aa3d52eff74d5f2f59ace905e45666af094f9e02253086977b8f8fd38",
+ "first_ledger": "runs/t3_xlabel__live.jsonl.spend.jsonl",
+ "first_ledger_sha256": "3fc5b626f3385c3b4b951ff08d7174367549425ed66a1b574a8aa6fa289cefc7",
+ "rows_bytes": 57865816,
+ "rows_sha256": "2b357dc9341c20f86b8d75a9431c72090091e1b22e54032022e64a3cac770248",
+ "second_ledger": "runs/t3_xlabel__live.jsonl.spend2.jsonl",
+ "hung_threshold_s": 60.0,
+ "wrapper_sha256": "82aff1a7402914673178900570ecbc17ac9a775a322fd4c8bacb48b6bed70ac3",
+ "amendment_doc_sha256": "2283c78ec5cdf45dbdf17032c366fa8e4bb5055ecdd30a73f66878b408a49210",
+ "rows": 5511,
+ "row_cost_usd": 31.6810039414,
+ "ok_settlements_usd": 31.6810039414,
+ "unknown_settlements": 201,
+ "unknown_charged_usd": 18.25614295,
+ "direct_unknown_kept_usd": 7.893916600000003,
+ "openrouter_fast_released": 111,
+ "openrouter_hung": 4,
+ "openrouter_hung_record_ids": [
+  "glm-5.4|seed_18_employee_messages|text=openai|label=anthropic|s1",
+  "glm-5.4|seed_38_class_photo_post|text=openai|label=qwen|s1",
+  "kimi-k3.1-pro|seed_35_prior_auth_denial|text=minimax|label=minimax|s3",
+  "minimax-m4|seed_48_suspension_record|text=anthropic|label=openai|s0"
+ ],
+ "openrouter_hung_reserve_usd": 0.4470188,
+ "opening_usd": 40.02193934140001
+}

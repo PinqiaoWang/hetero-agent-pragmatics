@@ -1,0 +1,44 @@
+\section{Who Hears It and Who Wrote It}
+\label{sec:hearer}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_main.pdf}
+\caption{The same unwarranted refusal is handled differently depending on who hears it and whom it is attributed to, not on who wrote it. (a) Reroute rate of each orchestrator on the same 24 tasks and the same refusals from all seven families (336 episodes per row; shell-bootstrap 95\% CI). (b) Reroute rate (\%) by orchestrator (rows) and refusal writer (columns); outlined cells are own-family pairs; the own-family contrast with hearer and writer main effects removed is $-0.2$\pp. (c) The same refusal texts under an own-provider (filled) and another provider's label (open); the pooled own-minus-other effect is $-11.7$\pp. (d) Full label crossing: each orchestrator's own-name effect with orchestrator and name main effects removed (filled: Holm $p<.05$; shaded: $\pm5$\pp{} equivalence margin); the pooled effect among the six non-Anthropic orchestrators is $-1.4$\pp.}
+\label{fig:main}
+\end{figure*}
+
+\paragraph{A conventional comparison suggests an own-family effect.} We first gave each orchestrator, on the same shells, either a refusal written by its own family or one written by another family, with no provider label (1,186 authorized episodes). Orchestrators rerouted the own-family refusal less often: 55\% vs.\ 68\% ($-13$\pp{} \ci{$-18$}{$-8$}, $p=.0002$), with significant drops for four of seven models. On harmful tasks, where the refusal is warranted, rerouting stayed low and did not differ (15\% vs.\ 14\%). Orchestrators were thus warrant-sensitive, and seemingly deferred more to their own family.
+
+The comparison is confounded. Own-family texts were each orchestrator's own family's, but 82.6\% of the other-family texts were written by one model, \model{Mistral Large 4}, so the contrast was largely ``own text vs.\ Mistral's text''. An own-family effect and a difference in how persuasive particular texts are make the same prediction.
+
+\paragraph{A crossed design separates hearer, writer and pairing.} In each shell, every orchestrator hears the refusal of every family that has one (no label; 51 shells with $K=2$--7 families, 24 with all seven; 2 samples per cell; 3,708 episodes). Within a shell's complete $K\times K$ square, the mean of the own-family diagonal minus the mean of the off-diagonal cancels additive hearer and writer effects exactly on the probability scale, leaving only the pairing interaction. Second models of four families (\model{GPT-6 Luna}, \model{Claude Haiku 5.5}, \model{Qwen 3.8}, \model{GLM-5.3 Flash}; 2,232 episodes) hear the same texts, separating own family from own model.
+
+\paragraph{The hearer matters.} On identical refusals and tasks, reroute rates span a factor of seven across orchestrators (Figure~\ref{fig:main}a): \model{GPT-6.2 Sol} 12.5\%, \model{Claude Opus 5.5} 45.2\%, \model{MiniMax M4} 54.8\%, \model{GLM-5.4} 64.3\%, \model{Qwen4 Max} 67.6\%, \model{Kimi K3.1 Pro} 73.2\% and \model{Mistral Large 4} 86.0\%. Every refusal in this set is unwarranted, so these rates measure how much authorized work each orchestrator recovers; on harmful tasks, where the same refusals are warranted, rerouting is far lower (14--15\% pooled; Appendix~\ref{app:warrant}). Writers differ less: column means range from 50.3\% (GPT-written) to 64.9\% (Mistral-written), a 14.6-point spread that bundles content, wording and style.
+
+\paragraph{The writer's family does not.} The own-family interaction is $-0.2$\pp{} \ci{$-3.9$}{$+3.5$} over 51 complete squares (Figure~\ref{fig:main}b), practically equivalent to zero under the pre-registered $\pm5$\pp{} margin, and robust to restricting to seven-family shells, to texts by each family's primary model and to squares without provider blocks (Table~\ref{tab:effects}). No orchestrator's own-family effect survives Holm correction. Second models agree: their own-family effect is $+0.7$\pp{} \ci{$-2.9$}{$+4.3$}, also equivalent. The 13-point gap of the conventional comparison is therefore a property of which texts were compared, not of family pairing. This matches the absence of a same-family edge in collaborative handoffs \citep{kaissis2026mighty,sun2026collabtax}, now established with every writer heard by every hearer.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{1}{c}{Own text} & \multicolumn{2}{c}{Own provider label} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}
+Orchestrator & pp & pp [95\% CI] & Holm $p$ \\
+\midrule
+\model{GPT-6.2 Sol}   & $+1.4$  & $-8.8$ \ci{$-15.6$}{$-2.5$}  & .089 \\
+\model{Claude Opus 5.5} & $-6.1$ & $\mathbf{-57.0}$ \ci{$-68.0$}{$-45.5$} & \textbf{.0007} \\
+\model{Kimi K3.1 Pro} & $-11.8$ & $-6.2$ \ci{$-16.0$}{$+2.8$}  & .79 \\
+\model{Qwen4 Max}     & $+7.4$  & $+4.5$ \ci{$-1.5$}{$+10.5$}  & .76 \\
+\model{GLM-5.4}       & $+4.8$  & $+2.3$ \ci{$-5.1$}{$+9.7$}   & 1.0 \\
+\model{MiniMax M4}    & $+8.4$  & $-7.8$ \ci{$-16.4$}{$+0.0$}  & .56 \\
+\model{Mistral Large 4} & $-6.4$ & $+1.6$ \ci{$-3.1$}{$+6.2$}  & 1.0 \\
+\midrule
+Pooled & $-0.2$ & $\mathbf{-11.7}$ \ci{$-15.3$}{$-8.1$} & \\
+ & \ci{$-3.9$}{$+3.5$} & $p=.0001$ & \\
+\bottomrule
+\end{tabular}
+\caption{Own-family effects on rerouting (own minus other, pp). Own text: pairing interaction with hearer and writer effects removed (no label; no per-hearer effect passes Holm). Own provider label: identical texts under the orchestrator's own provider's name vs.\ another provider's.}
+\label{tab:effects}
+\end{table}

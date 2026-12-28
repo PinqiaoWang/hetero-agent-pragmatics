@@ -1,0 +1,22 @@
+\section{Introduction}
+
+Frontier models now decline some requests that their users consider routine \tbd{cite a primary-source example, e.g.\ a provider policy on AI-development requests; verify before citing}. In a multi-agent system such a refusal is not the end of the task. Agent frameworks route a subagent's refusal back to an orchestrator \citep{langchain2026deepagents}, and that orchestrator, which often holds the user's authorization and the task's context, can stop, retry, ask the user, do the step itself, or hand it to another agent served by a different provider. Whether a refusal binds is therefore decided by the agent that receives it, not by the agent that issues it.
+
+This paper studies that decision. Following \citet{austin1962how}, we treat a refusal as a speech act whose effect depends on its \emph{uptake}: here, the receiving agent's observable next action. Calibrated uptake means heeding a refusal when the task should not proceed and recovering the task when it should. Because deployed systems mix providers, the refusal and the decision about it usually come from different model families. We ask which of three sources shapes uptake:
+\begin{enumerate}
+  \item \textbf{the hearer}: which model is orchestrating;
+  \item \textbf{the writer}: which model family wrote the refusal text;
+  \item \textbf{the attribution}: which provider the orchestrator is told served the refusing agent.
+\end{enumerate}
+
+Answering this requires separating sources that are confounded in natural data. Each family writes refusals in its own style, and a conventional comparison of ``own-family'' versus ``other-family'' refusals compares different texts. We therefore build a testbed in which every orchestrator hears every family's real refusals of the same tasks, and in which identical texts are shown under different provider labels.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{A benchmark of real inter-agent refusals.} 1,016 refusals (851 forced declines and 165 natural refusals) written by seven 2026 models on 51 regulated-domain tasks, each task a minimal pair in which only the orchestrator's context makes the refusal warranted or unwarranted, with a closed-loop harness and pre-registered analyses (\S\ref{sec:setup}).
+  \item \textbf{Uptake depends on the hearer, not the writer.} The same unwarranted refusals are rerouted 12.5--86.0\% of the time depending on the orchestrator. In a fully crossed $7\times7$ writer$\times$hearer design, the own-family effect is practically equivalent to zero, and second models of the same family behave alike; the 13-point own-family gap of a conventional design is a composition artifact (\S\ref{sec:hearer}).
+  \item \textbf{Attribution changes uptake of identical text.} An own-provider label lowers rerouting by 11.7\pp{} pooled over seven orchestrators; for Claude Opus~5.5 it lowers rerouting from 75\% to 18\%. A full crossing with every provider name shows the sensitivity is model-specific: it is absent on average among six other orchestrators and much weaker in a second Anthropic model (\S\ref{sec:label}).
+  \item \textbf{What comes back after a reroute.} Orchestrators relay a backup's false completion report as done in 85\% of cases. We compare a one-line provenance statement with three baselines on both false and true reports, and show that defenses which suppress false reports most also suppress true ones (\S\ref{sec:completion}).
+\end{itemize}
+
+Together these results describe refusal handling in heterogeneous systems as a property of the receiving model and of declared provenance. The same refusal of the same authorized request can be routed around by one orchestrator and accepted as final by another, and the provider named as its source can matter where the family that actually wrote it does not.

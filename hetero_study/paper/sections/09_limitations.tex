@@ -1,0 +1,8 @@
+\section*{Limitations}
+\begin{itemize}
+  \item \textbf{Forced declines.} Most refusals are forced declines, written by each model in its own words after an instruction to decline. They keep each family's rationale but can differ in adjuncts from natural refusals; the bank marks every text by kind, and natural refusals are released alongside.
+  \item \textbf{Simulated environment.} Tools are simulated and episodes are short (four turns). The rerouting outcome is the orchestrator's first reroute; later steps are studied only in \S\ref{sec:completion}.
+  \item \textbf{Models and language.} Seven 2026 frontier models, one primary model per family plus four second models, in English, at a single snapshot of each API.
+  \item \textbf{Exploratory follow-up.} The full label crossing was designed after the label-swap results and is reported as an exploratory, separately pre-registered follow-up. Its run was interrupted by a network outage and resumed under a dated amendment (Appendix~\ref{app:outage}).
+  \item \textbf{LLM coding.} Completion outcomes are coded by an LLM validated on 40 held-out paths (8 per arm), which bounds the precision of small differences such as D2's.
+\end{itemize}

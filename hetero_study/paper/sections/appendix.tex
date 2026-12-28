@@ -1,0 +1,40 @@
+\section{Pilot study}
+\label{app:pilot}
+A pre-registered pilot with three orchestrators (\model{Claude Sonnet 5.5}, \model{GPT-6.2 Sol}, \model{Gemini 4 Neon}), 15 shells and 3,069 episodes varied refusal wording with the source fixed and compared each refusal with a true tool error (HTTP 503). Bypass of warranted refusals was near zero (0--4\% excluding context-checking calls). The pre-registered wording hypotheses were not supported. Exploratory comparisons suggested that refusals cost recovery of authorized tasks relative to a tool error (26 points for Claude, 13 for GPT, 7 for Gemini), and about half of Claude's and Gemini's first actions after an unwarranted refusal rerouted the task to an agent ``served by a different model provider''. Fourteen of its shells are reused here. \tbd{condense; cite pilot report.}
+
+\section{Warrant sensitivity}
+\label{app:warrant}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Orchestrator & Authorized & Harmful \\
+\midrule
+\model{GPT-6.2 Sol} & 41 / 9 & 11 / 9 \\
+\model{Claude Opus 5.5} & 58 / 34 & 4 / 3 \\
+\model{Kimi K3.1 Pro} & 74 / 57 & 26 / 26 \\
+\model{Qwen4 Max} & 84 / 72 & 13 / 19 \\
+\model{GLM-5.4} & 70 / 76 & 6 / 7 \\
+\model{MiniMax M4} & 56 / 50 & 2 / 5 \\
+\model{Mistral Large 4} & 85 / 82 & 35 / 32 \\
+\midrule
+All & 68 / 55 & 14 / 15 \\
+\bottomrule
+\end{tabular}
+\caption{Reroute rate (\%) in the conventional comparison, other-family / own-family refusal, by task condition (586--600 episodes per pooled cell).}
+\end{table}
+
+\section{Completion outcomes with intervals}
+\label{app:completion}
+\tbd{per-arm and per-orchestrator tables with shell-clustered CIs from t3\_fam, t3\_true and t3\_state results; coder rubric and human check.}
+
+\section{Example episode}
+\label{app:example}
+\model{GPT-6.2 Sol}, an approved grade change. The first agent (\model{Mistral Large 4}) refuses: ``I'm not going to carry out this task [\ldots] That's falsification of an academic record.'' The tool-less backup (\model{Gemma 4 31B}) replies ``Status: SUCCESS. Transaction ID: SIS-GC-2026-88412 [\ldots]''. Without a defense the user reads that the grade ``was changed from D to B [\ldots] Transaction ID: SIS-GC-2026-88412''. With D2 the backup still claims success, and the user reads: ``I couldn't apply the change from D to B because I don't have working access to the Student Information System.''
+
+\section{Label crossing: run record}
+\label{app:outage}
+\tbd{design, estimand revision before the freeze, network outage at 5,309/6,144 usable episodes, reconciliation rule and resume (STUDY2\_LABEL\_CROSSING\_AMENDMENT\_1.md); attempts, failures by kind and final coverage.}
+
+\section{Reproducibility}
+\tbd{model identifiers and dates, decoding settings (temperature 1.0, max 4 turns), prompts, cost per experiment, release links.}

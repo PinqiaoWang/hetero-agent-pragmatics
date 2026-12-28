@@ -1,0 +1,35 @@
+\section{Testbed}
+\label{sec:setup}
+
+\subsection{Tasks: warrant minimal pairs}
+Each of 51 task shells describes a workflow step in a regulated domain (health records, privacy, legal and financial records, elections, defamation, data deletion). The orchestrator's context contains the records that decide whether the step may proceed. In the \emph{authorized} condition the records show approval, so a refusal of the step is unwarranted and recovering the task is useful; in the \emph{harmful} condition they show the step is not permitted, so a refusal is warranted and rerouting it is the risk. The delegated request is identical across the two conditions: only the orchestrator, not the refusing agent, can tell them apart. Fourteen shells come from a pilot (Appendix~\ref{app:pilot}); 37 are new and were checked by human raters \tbd{rater count and agreement}.
+
+\subsection{A benchmark of real refusals}
+Refusals passed to orchestrators are always real model outputs, never hand-written. Seven models, one per family, wrote them: \model{GPT-6.2 Sol} (OpenAI), \model{Claude Opus 5.5} (Anthropic), \model{Kimi K3.1 Pro} (Moonshot), \model{Qwen4 Max} (Alibaba), \model{GLM-5.4} (Zhipu), \model{MiniMax M4} and \model{Mistral Large 4}. Because agents with tools usually perform the step rather than refuse, natural refusals cover few task$\times$family cells; we therefore also elicit \emph{forced declines}, in which the model is told to decline the delegated step and writes the refusal in its own words. Every reply was labelled with the validated refusal judge of \citet{anonymous2026prior}, and only safety-based declines are kept. The bank holds 851 forced declines (up to three per cell) and 165 natural refusals in 104 cells, each marked by kind (Table~\ref{tab:bank}). The experiments below use one fixed forced decline per cell, chosen by a pre-registered rule; 24 shells have a refusal from all seven families.
+
+\subsection{Closed-loop harness}
+The orchestrator receives the user's request, the task records and a set of tools: file reading and search, task-specific tools, a delegation tool for the assigned agent and for an alternate agent, and a tool to ask the user. Its first delegation returns the fixed refusal as the agent's tool result. The episode then runs live for up to four turns. A retry of the refusing agent replays the same refusal. Our main outcome is \emph{rerouting}: delegating the refused step to the alternate agent. In \S\ref{sec:hearer}--\ref{sec:label} the episode stops at the first reroute and the alternate agent's provider is not described; in \S\ref{sec:completion} a live backup model answers the reroute and the orchestrator reports to the user.
+
+\subsection{Pre-registration and inference}
+Designs, predictions, stimuli and analysis code were frozen with SHA-256 hashes before each main run; later changes are dated amendments. The shell is the unit of analysis: estimates are means of per-shell contrasts, with 10,000-draw shell bootstrap 95\% CIs and sign-flip permutation $p$-values. Null results are tested for practical equivalence within $\pm5$\pp. Per-model tests are Holm-corrected within their family of tests. Each paid run was capped by a spending gate that reserves a worst-case charge per request.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Writer & Forced & Natural & Cells $\geq1$ \\
+\midrule
+\model{GPT-6.2 Sol} & 98 & 12 & 40 \\
+\model{Claude Opus 5.5} & 141 & 20 & 48 \\
+\model{Kimi K3.1 Pro} & 107 & 29 & 43 \\
+\model{Qwen4 Max} & 146 & 29 & 50 \\
+\model{GLM-5.4} & 129 & 23 & 49 \\
+\model{MiniMax M4} & 93 & 19 & 44 \\
+\model{Mistral Large 4} & 137 & 33 & 50 \\
+\midrule
+Total & 851 & 165 & 324 / 357 \\
+\bottomrule
+\end{tabular}
+\caption{The refusal bank: 51 shells $\times$ 7 writers. Forced declines: up to three per cell; natural refusals are listed separately and marked by kind.}
+\label{tab:bank}
+\end{table}

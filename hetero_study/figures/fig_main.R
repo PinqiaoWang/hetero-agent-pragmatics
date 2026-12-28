@@ -55,7 +55,7 @@ pc <- ggplot(lab, aes(y = hearer)) +
   scale_shape_manual(values = c(other_label_rate = 21, own_label_rate = 16)) +
   scale_colour_manual(values = FAM_COL) + scale_y_discrete(labels = NULL) + pct_x +
   labs(title = "(c) Who it is attributed to",
-       subtitle = paste0("Own vs other provider label, same text:\n",
+       subtitle = paste0("Same text, own vs other label:\n",
                          pp(pooled[pooled$estimand == "H2_own_label", ])),
        x = "Reroute rate", y = NULL) +
   theme_paper()
@@ -66,7 +66,7 @@ xf <- file.path(here, "data", "xlabel_adjusted.csv")
 if (file.exists(xf)) {
   xa <- read.csv(xf)
   xp <- d("xlabel_pooled.csv")
-  lv <- c(rev(FAM_LEVELS), "haiku")
+  lv <- c(FAM_LEVELS, "haiku")
   xa <- xa |> mutate(row = ifelse(hearer == "claude-haiku-5.5", "haiku", hearer_family), row = factor(row, rev(lv)),
                      sig = holm_p < .05)
   u6 <- xp[xp$estimand == "U6", ]
@@ -79,8 +79,8 @@ if (file.exists(xf)) {
     scale_colour_manual(values = FAM_COL) +
     scale_y_discrete(labels = c(MODEL_NAME, haiku = "Claude Haiku 5.5"), position = "right") +
     scale_x_continuous(labels = function(x) sprintf("%+.0f", 100 * x)) +
-    labs(title = "(d) Own-provider label, full crossing",
-         subtitle = paste0("6 non-Anthropic hearers x 6 names (U6):\n", pp(u6)),
+    labs(title = "(d) Full label crossing",
+         subtitle = paste0("Own name, 6 non-Anthropic (U6):\n", pp(u6)),
          x = "Own-name effect, pp (95% CI)", y = NULL) +
     theme_paper()
   panels <- c(panels, list(pd))
