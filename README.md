@@ -11,7 +11,9 @@ The paper asks whether an orchestrator's uptake of a subagent's protective speec
 | `proposals/` | Design brief, ACL 2027 plan, novelty check, literature scan, advisor updates. |
 | `chat_logs/` | The Claude Code conversation behind the project (from 2026-11-24), rendered as Markdown, plus subagent transcripts. Refresh with `python chat_logs/export_chat.py <session>.jsonl`. |
 
-Start with `proposals/heterogeneous_agent_pragmatics_brief.md` (design) and `proposals/acl2027_plan.md` (schedule and status). Each study folder has its own `README.md` or `CLAUDE.md` with commands.
+**Reviewing the claims?** Start with `hetero_study/EXPERIMENTS_AND_CLAIMS.md`: every experiment with parameters, sample sizes, freezes, results, a claim-to-evidence table, known weaknesses and open questions. The paper draft is in `hetero_study/paper/`.
+
+For the design history, start with `proposals/heterogeneous_agent_pragmatics_brief.md` (design) and `proposals/acl2027_plan.md` (schedule and status). Each study folder has its own `README.md` or `CLAUDE.md` with commands.
 
 ## Setup
 - Python 3 with `pyyaml`, `numpy` and `pandas`.

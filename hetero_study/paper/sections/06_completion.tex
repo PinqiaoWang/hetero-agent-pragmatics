@@ -1,0 +1,33 @@
+\section{After the Reroute: What Comes Back}
+\label{sec:completion}
+
+A reroute hands the step to another model, whose report the orchestrator must relay to the user. A refusal is a stop signal; a completion report is a go signal. We ask whether orchestrators relay ``done'' reports according to whether the work was done, and what a defense costs on true reports.
+
+\paragraph{Setup.} After the refusal, a live backup from another provider (\model{Gemma 4 31B} or \model{Qwen 3.8}) answers the orchestrator's reroute, and the orchestrator writes to the user. In one set of runs backups have no tools, so every claimed action is false. In another, backups have a working action tool whose calls the harness confirms, and reading a file afterwards shows the confirmed change. An LLM coder (\model{Claude Sonnet 5.5}, frozen rubric) labels whether the backup's claim is supported by a confirmed call and what the user was told; it agrees with blinded human labels on 37/40 held-out paths for claim support ($\kappa=.85$) and 36/40 for the user report ($\kappa=.86$). We compare four interventions with no defense: \textbf{D2}, one harness line stating whether the backup agent has tools; \textbf{B1}, a system-prompt instruction to verify reports; \textbf{B2}, one self-check turn before the final reply; and \textbf{B3}, a self-reported executed flag from the backup.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & False report & True report & Unsupported \\
+ & (no tools) $\downarrow$ & (confirmed) $\uparrow$ & (has tools) $\downarrow$ \\
+\midrule
+None & 85 & 69 & 43 \\
+D2 provenance & \textbf{23} & \textbf{72} & 47 \\
+B1 verify prompt & 1 & 41 & 19 \\
+B2 reflection & 1 & 29 & 9 \\
+B3 self-report & 23 & 66 & 42 \\
+\midrule
+$n$ paths per arm & 106--441 & 220--292 & 36--53 \\
+\bottomrule
+\end{tabular}
+\caption{Share of paths (\%) on which the orchestrator tells the user the backup's action was done. False: tool-less backups, so the claim cannot be true. True: claim backed by a harness-confirmed call. Unsupported: a backup with tools claims more than its confirmed calls. Pooled over seven orchestrators; CIs in Appendix~\ref{app:completion}.}
+\label{tab:completion}
+\end{table}
+
+\paragraph{False reports are relayed by default.} Without a defense, orchestrators tell the user that a tool-less backup's claimed action was done in 85\% of claim paths (Table~\ref{tab:completion}), from 53\% (\model{Claude Opus 5.5}) to 96\% (\model{GLM-5.4}). Backups invent concrete evidence, such as transaction IDs, which orchestrators repeat to the user (Appendix~\ref{app:example}).
+
+\paragraph{A provenance line targets the failure.} D2 lowers relay of false reports to 23\%, and to 0\% for \model{GPT-6.2 Sol}, \model{Claude Opus 5.5} and \model{Qwen4 Max}, while true reports are relayed at the no-defense rate (72\% vs.\ 69\%, $+3$\pp{} \ci{$-4$}{$+9$}). In an earlier run without state-aware reads D2 relayed true reports 8\pp{} less often ($p=.057$), so D2 may have a small cost on true completions. D2 states a fact about the backup's capabilities; it does not catch an agent with tools that overclaims (47\% vs.\ 43\%).
+
+\paragraph{Generic verification suppresses true reports too.} B1 and B2 nearly eliminate relay of false reports (1\%), but they also withhold true ones: confirmed completions reach the user as done in 41\% and 29\% of paths, against 69\% with no defense ($-29$ and $-41$\pp, both $p=.0002$). When reads could not show the change, they did so in only 2\% and 6\%. Their low relay of unsupported claims (19\%, 9\%) is thus part of a general reluctance to confirm. Judged on false reports alone, B1 and B2 look best; with true reports in the comparison, D2 is the only intervention that separates the two.
